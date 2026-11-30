@@ -1,0 +1,535 @@
+[
+  {
+    "id": "pead-weekly-red-candle",
+    "name": "PEAD weekly red-candle breakout",
+    "skill": "pead-screener",
+    "companion_skills": [
+      "position-sizer",
+      "drawdown-circuit-breaker"
+    ],
+    "paths": [
+      "skills/pead-screener/SKILL.md",
+      "skills/pead-screener/references/pead_strategy.md",
+      "skills/pead-screener/references/entry_exit_rules.md"
+    ],
+    "rules_summary": "Universe: stocks with a >= 3% earnings-day gap-up (5%+ preferred), price > $10, ADV20 >= $25M, within a 5-week monitoring window from the earnings date. A clear red weekly candle must form (not a doji or inside bar). Entry: weekly close above that red candle's high on a green weekly candle (close >= open), preferably with week volume above the 4-week average; enter after the Friday close. Use the most recent red candle if several form (and consider reducing size). Gap-and-go names with no red candle are not candidates (skills/pead-screener/references/entry_exit_rules.md).",
+    "money_management_rules": "Risk 1-2% of portfolio per trade; position = (portfolio x risk%) / (entry - stop). Never larger than 1% of ADV20. Maximum 3-5 PEAD positions at once; diversify sectors; reduce size if several are open.",
+    "stop_loss_rules": "Hard stop below the red candle low. Primary target 2R. Optional: after 1R move stop to breakeven; after 1.5R trail 1R below price. Time exit: consider closing if the target is not reached within 4 weeks of entry (drift weakens after 6-8 weeks post-earnings).",
+    "holding_horizon": "medium-term swing (weeks; 5-week monitor, about 4-week time stop)",
+    "rules_explicit_enough": true,
+    "data_needs": "Earnings dates + gap vs prior close + weekly OHLCV + ADV. Skill uses FMP. Earnings calendar is the blocker for a prices-only backtest.",
+    "backtestable_on_free_data": "partial — prices are free; a historical earnings calendar is not in yfinance reliably",
+    "caveats": "Needs a point-in-time earnings calendar. Weekly timing (Friday close) must be respected to avoid look-ahead. Liquidity/price filters reduce small-cap PEAD, which academic work often finds stronger.",
+    "expected_trade_count": "Should exceed 30 over ~10 years if the universe is broad (many names x 4 quarters).",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null,
+    "shortlist_reason": "Strong MM + medium-term swing, but earnings data keeps it off the free-data-first five."
+  },
+  {
+    "id": "canslim-screener",
+    "name": "CANSLIM 7-component screen with score-based position bands",
+    "skill": "canslim-screener",
+    "companion_skills": [
+      "ibd-distribution-day-monitor",
+      "ftd-detector",
+      "vcp-screener",
+      "position-sizer"
+    ],
+    "paths": [
+      "skills/canslim-screener/SKILL.md",
+      "skills/canslim-screener/references/scoring_system.md",
+      "skills/canslim-screener/references/scoring_overview.md",
+      "skills/canslim-screener/references/canslim_methodology.md"
+    ],
+    "rules_summary": "Full 7-component O'Neil weights: C 15%, A 20%, N 15%, S 15%, L 20%, I 10%, M 5%. Phase 3 bands: 90-100 immediate buy, aggressive 15-20% position; 80-89 strong buy 10-15%; 70-79 buy on pullback 10-15%; 60-69 watchlist / 5-10% on pullback; 50-59 watchlist; <50 do not buy (skills/canslim-screener/references/scoring_system.md). Phase 2 minimum component thresholds (if used): C 60, A 50, N 40, S 40, I 40, M 40 (C described as 18%+ quarterly EPS growth; A as 25%+ annual CAGR). L uses weighted RS = 0.40*rel_3m + 0.30*rel_6m + 0.30*rel_12m vs a benchmark (default ^GSPC). This is a ranked screen plus sizing bands, not a complete entry/stop/exit system — pair with VCP/planner or IBD market timing for exits.",
+    "money_management_rules": "Score-based position weights of 15-20% / 10-15% / 5-10%. These are much more aggressive than position-sizer (1% risk, 10% max position) and Kanchi (<= 8% at cost). Do not use 15-20% slots without reconciling with the 1% risk / 6-8% heat rules.",
+    "stop_loss_rules": "Not specified in the screener scoring docs (CANSLIM tradition is often a tight 7-8% stop, but that number is not cited here and must not be invented).",
+    "holding_horizon": "medium-term growth swing (weeks to months), if combined with a pivot entry; the screener itself has no hold period",
+    "rules_explicit_enough": "Scoring is explicit; entry/exit/stop are not a complete mechanical strategy in this skill alone.",
+    "data_needs": "FMP (earnings, financials, institutional, prices, VIX) plus optional Finviz institutional fallback. Free tier about 35 names/run.",
+    "backtestable_on_free_data": "no (fundamentals + institutional sponsorship)",
+    "caveats": "Survivorship if the universe is today's leaders. M is a market-timing gate, not a stock pick. Incomplete as a standalone backtest until stops/exits are taken from another cited skill (e.g. breakout-trade-planner or IBD).",
+    "expected_trade_count": "Depends on universe and how often the screen is refreshed; unknown until exits are defined.",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null
+  },
+  {
+    "id": "value-dividend-screen",
+    "name": "Value-dividend quality screen (hold for income, fundamental sells)",
+    "skill": "value-dividend-screener",
+    "companion_skills": [
+      "kanchi-dividend-sop",
+      "portfolio-manager"
+    ],
+    "paths": [
+      "skills/value-dividend-screener/SKILL.md",
+      "skills/value-dividend-screener/references/screening_methodology.md"
+    ],
+    "rules_summary": "Filters: dividend yield >= 3.5% (and not so high as to signal risk; >8% often unsustainable), P/E <= 20, P/B <= 2.0, 3-year dividend CAGR >= 5% with no cuts (one flat year allowed), positive 3-year revenue and EPS trend, sustainability flag if payout < 80% and FCF payout < 100%, plus financial-health and a 0-100 quality/composite score. Best practices: diversify across top 20, rescreen quarterly or semi-annually, hold long term. When to sell: dividend cut; revenue/EPS declining multiple quarters; payout > 100%; debt spike; better higher-scoring names; valuation extreme (P/E > 30, for example).",
+    "money_management_rules": "Diversify; do not concentrate in the top 5; spread across top 20; monitor sector exposure. No per-trade risk % or heat cap in this skill (use Kanchi or portfolio-manager caps).",
+    "stop_loss_rules": "No price stop. Fundamental/valuation exits only (cut, payout > 100%, P/E > 30 example).",
+    "holding_horizon": "long-term accumulation",
+    "rules_explicit_enough": "Entry filters yes; position sizing incomplete; some sell rules are qualitative ('debt spike', 'multiple quarters').",
+    "data_needs": "FMP required; Finviz Elite recommended for pre-filter. Stock-screener endpoint not on FMP free plan (as of 2026-11, per SKILL.md).",
+    "backtestable_on_free_data": "no",
+    "caveats": "Survivorship and sector bias (utilities, staples, REITs). Complements Kanchi (shortlist #5) rather than a separate first backtest.",
+    "expected_trade_count": "Low turnover; may struggle to reach 30 exits over a decade.",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null
+  },
+  {
+    "id": "bubble-ometer-exposure",
+    "name": "Bubble-O-Meter phase matrix (risk budget, ATR trailing stop, stair-step profits)",
+    "skill": "us-market-bubble-detector",
+    "companion_skills": [
+      "exposure-coach",
+      "position-sizer",
+      "market-breadth-analyzer"
+    ],
+    "paths": [
+      "skills/us-market-bubble-detector/SKILL.md",
+      "skills/us-market-bubble-detector/references/quick_reference_en.md",
+      "skills/us-market-bubble-detector/references/bubble_framework.md"
+    ],
+    "rules_summary": "Score 6 quantitative indicators (0-2 each) plus 3 qualitative adjustments (0-1 each, +3 max) for a 0-15 total. Quant: Put/Call (>0.85 / 0.70-0.85 / <0.70); VIX+new highs (VIX>15 or >10% from highs / VIX 12-15 and near highs / VIX<12 and index within 5% of 52w high); margin debt YoY (<=+10% or negative / +10-20% / +20% and ATH); IPO overheating; breadth anomaly (>60% / 45-60% / new high and <45% of S&P 500 above 50DMA); 3-month return percentile (<85 / 85-95 / >95). Action matrix: Normal 0-4 risk budget 100%, normal entry, stop 2.0 ATR; Caution 5-7 budget 70-80%, 50% reduced entry, take 25% at +20%, stop 1.8 ATR; Elevated 8-9 budget 50-70%, selective entry, 40% at +20%, stop 1.6 ATR; Euphoria 10-12 budget 40-50%, entries stopped, 50% at +20%, stop 1.5 ATR; Critical 13-15 budget 20-30%, entries stopped, 75-100% profit-taking now, stop 1.2 ATR (skills/us-market-bubble-detector/references/quick_reference_en.md). Trailing stop = price - ATR20 x phase multiplier. Optional stair-step sells 25% at +20/40/60/80%. YES/NO qualitative questions alone must not set a phase; missing required data means no phase/action.",
+    "money_management_rules": "Whole-portfolio risk budget 100 / 70-80 / 50-70 / 40-50 / 20-30% and reduced or halted new entries by phase.",
+    "stop_loss_rules": "Phase-scaled ATR trailing stop (2.0 / 1.8 / 1.6 / 1.5 / 1.2 x 20-day ATR) plus optional stair-step profit taking.",
+    "holding_horizon": "medium to long (regime overlay on an existing book)",
+    "rules_explicit_enough": "The matrix and ATR formula are explicit; qualitative +1s and some inputs (IPO, margin debt, P/C) need carefully dated sources.",
+    "data_needs": "Inventory: free / no API key (yfinance/Yahoo ok) for VIX and index prices. Full score also needs CBOE Put/Call, FINRA margin debt, IPO statistics, S&P 500 constituent breadth, and optional Google Trends / media evidence.",
+    "backtestable_on_free_data": "partial — a reduced score (VIX, price acceleration, maybe a proxy breadth) is possible; the official 6+3 score is not yfinance-only",
+    "caveats": "Do not backtest a homemade 3-indicator subset and call it the pack's Bubble-O-Meter. Qualitative points are easy to overfit after the fact. This is an overlay, not an entry system.",
+    "expected_trade_count": "Phase changes are infrequent; overlay adjustments may be <30 round trips. Pair with a trading system for sample size.",
+    "etf_vs_single_stock": "portfolio overlay (index/ETF book)",
+    "shortlist_rank": null
+  },
+  {
+    "id": "ftd-market-status",
+    "name": "IBD Follow-Through Day market-status cycle",
+    "skill": "ftd-detector",
+    "companion_skills": [
+      "ibd-distribution-day-monitor",
+      "exposure-coach"
+    ],
+    "paths": [
+      "skills/ftd-detector/SKILL.md",
+      "skills/ftd-detector/references/ftd_methodology.md",
+      "skills/ftd-detector/references/post_ftd_guide.md"
+    ],
+    "rules_summary": "See also shortlist #1. Qualifying correction, Day 1, Day 4-10 FTD (>=1.25% up, volume > reference), invalidation on undercut of the frozen rally low, or expiry on the would-be Day 11. Status: confirmed_uptrend, uptrend_under_pressure (>=5 DDs, or close below 50-SMA after first regain, or close below FTD-day low as a warning/cap), market_in_correction (6+ DDs and close below 50-SMA, undercut, or >=10% drawdown from post-FTD peak). Uptrend can resume on a new high without an FTD (FTD_RESUME_NEW_HIGH, default pre_correction_high). The skill states that 5/6 DD counts, the 50-SMA, and the 10% drawdown are unverified, uncalibrated model choices. exposure_range is always 'Not assessed'.",
+    "money_management_rules": "None published as exposure percentages. Use only as a regime label unless combined with the IBD TQQQ/QQQ policy or exposure-coach.",
+    "stop_loss_rules": "Rally/FTD invalidation is a regime failure (undercut of rally low), not a position stop.",
+    "holding_horizon": "medium-term market cycle (weeks to months)",
+    "rules_explicit_enough": true,
+    "data_needs": "Skill uses FMP for ^GSPC and ^IXIC (500 sessions replayed). Rules are OHLCV-only — yfinance can substitute. Prefer official indexes here, not QQQ/SPY, unless you accept the ETF-proxy caveat in the IBD skill.",
+    "backtestable_on_free_data": "yes for the status machine with yfinance on ^GSPC/^IXIC; not a complete money-managed strategy by itself",
+    "caveats": "Do not invent exposure % from FTD quality scores (80-100 'Strong' etc. are explicitly 'Not assessed' for sizing).",
+    "expected_trade_count": "FTDs are relatively rare (a handful per cycle). Standalone would likely fail >=30 trades; use as the on/off switch for shortlist #1.",
+    "etf_vs_single_stock": "index / ETF regime",
+    "shortlist_rank": null
+  },
+  {
+    "id": "stockbee-momentum-burst",
+    "name": "Stockbee momentum burst (4% / dollar / range-expansion triggers)",
+    "skill": "stockbee-momentum-burst-screener",
+    "companion_skills": [
+      "position-sizer"
+    ],
+    "paths": [
+      "skills/stockbee-momentum-burst-screener/SKILL.md",
+      "skills/stockbee-momentum-burst-screener/references/entry_exit_rules.md",
+      "skills/stockbee-momentum-burst-screener/references/momentum_burst_methodology.md"
+    ],
+    "rules_summary": "End-of-day / near-close candidate scan, not an automatic buy list. Trigger families: (1) close >= 4% above prior close, volume > prior day and above a liquidity floor; (2) close - open >= $0.90 (default) for higher-priced names; (3) range expansion (see methodology). Entry reference = latest close; stop reference = trigger-day low; position_size = account_risk_dollars / (entry - stop), handed to position-sizer. Default exit template: stop out if the trigger-day low fails; review after 3-5 sessions; protect gains if the stock advances abnormally fast, especially a 10%+ move in one session; treat a full signal reversal or no follow-through after several sessions as a failed burst. A 4% trigger is not enough by itself.",
+    "money_management_rules": "Handoff to position-sizer; reject if stop is too far for the account risk policy. No pack-level heat cap in this skill (use position-sizer 6-8% heat).",
+    "stop_loss_rules": "Trigger-day low. Exit template as above (3-5 session review; 10%+ one-day spike).",
+    "holding_horizon": "short-term (skill text: 3-5 day swing; useful move over the next several sessions)",
+    "rules_explicit_enough": "Triggers and the day-low stop are explicit; 'protect gains' / 'failed burst' still need a frozen numeric rule to backtest.",
+    "data_needs": "Skill uses FMP. Price/volume rules can be run on yfinance given a universe.",
+    "backtestable_on_free_data": "yes with a fixed universe and yfinance, but this is a short-term setup",
+    "caveats": "Deprioritized: preferred horizon is medium swing or long accumulation, not 3-5 day bursts. Near-close operations add execution complexity.",
+    "expected_trade_count": "High; should easily exceed 30.",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null
+  },
+  {
+    "id": "stockbee-exhaustion-hammer",
+    "name": "Stockbee exhaustion hammer (near-close reversal)",
+    "skill": "stockbee-exhaustion-hammer-screener",
+    "companion_skills": [
+      "position-sizer"
+    ],
+    "paths": [
+      "skills/stockbee-exhaustion-hammer-screener/SKILL.md",
+      "skills/stockbee-exhaustion-hammer-screener/references/exhaustion_hammer_methodology.md",
+      "skills/stockbee-exhaustion-hammer-screener/references/scoring_system.md"
+    ],
+    "rules_summary": "Not a generic hammer screen. Pattern: liquid/quality name with prior momentum; a recent high then several days or weeks of selling; a final push lower that undercuts a short-term low; buyers before the close (long lower wick, close in the upper part of the daily range); a nearby day-low stop. Intended timing: near-close, about two minutes before the regular close. Manual review required. Does not place orders or replace risk sizing.",
+    "money_management_rules": "Handoff: review risk from entry reference to stop reference, portfolio heat, and market-regime gate. Details in scoring_system.md / position-sizer.",
+    "stop_loss_rules": "Nearby day-low stop (definable risk).",
+    "holding_horizon": "short-term (near-close entry; multi-day bounce context)",
+    "rules_explicit_enough": "Qualitative checklist plus scripted filters; not a fully specified multi-day exit system in the methodology intro.",
+    "data_needs": "FMP (optional live quote bar). Price/volume core could use other OHLC.",
+    "backtestable_on_free_data": "partial (EOD hammers yes; true near-close timing no, without intraday data)",
+    "caveats": "Deprioritized as short-term / near-close. Intraday wick quality is not in daily closes.",
+    "expected_trade_count": "Likely >= 30 in a broad universe over several years, if filters are not extremely tight.",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null
+  },
+  {
+    "id": "stockbee-episodic-pivot",
+    "name": "Stockbee episodic pivot (catalyst Day-1 revaluation)",
+    "skill": "stockbee-episodic-pivot-analyzer",
+    "companion_skills": [
+      "position-sizer"
+    ],
+    "paths": [
+      "skills/stockbee-episodic-pivot-analyzer/SKILL.md",
+      "skills/stockbee-episodic-pivot-analyzer/references/ep_methodology.md",
+      "skills/stockbee-episodic-pivot-analyzer/references/handoff_rules.md",
+      "skills/stockbee-episodic-pivot-analyzer/references/catalyst_quality.md"
+    ],
+    "rules_summary": "Day-1 recognition of a catalyst-driven revaluation (earnings, guidance, FDA, M&A, contract, etc.) that can drift for multiple days or weeks. Strong Day 1 checklist: discrete catalyst; gap or same-day move >= 4%; volume shock (ideally 3x average or 9M+ shares); close in the upper part of the range; risk to EP-day low small enough to size; not already extremely extended; adequate liquidity.",
+    "money_management_rules": "Size off risk to the EP-day low via position-sizer; catalyst quality is discretionary.",
+    "stop_loss_rules": "Implied EP-day low as the risk point (checklist); not a full exit playbook in ep_methodology.md intro.",
+    "holding_horizon": "short to short-medium (multi-day or multi-week drift; Day-1 emphasis)",
+    "rules_explicit_enough": "Price/volume thresholds yes; catalyst classification is not fully mechanical without a news/earnings feed.",
+    "data_needs": "FMP plus a catalyst/news source. A 4% volume-shock screen alone is not the EP strategy as defined.",
+    "backtestable_on_free_data": "no, not as a true EP (catalyst required); a raw 4% gap screen would be a different, weaker rule",
+    "caveats": "Deprioritized relative to medium/long systems. Do not backtest a gap-only proxy and call it EP.",
+    "expected_trade_count": "Depends on catalyst coverage; unknown.",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null
+  },
+  {
+    "id": "stockbee-20pct-study",
+    "name": "Stockbee 20% study (research of large upside events, not a trade plan)",
+    "skill": "stockbee-20pct-study",
+    "companion_skills": [],
+    "paths": [
+      "skills/stockbee-20pct-study/SKILL.md",
+      "skills/stockbee-20pct-study/references/methodology.md",
+      "skills/stockbee-20pct-study/references/cohort_mining_rules.md"
+    ],
+    "rules_summary": "A study/cohort miner of historical ~20% moves and catalysts, not a specified entry/exit/sizing strategy.",
+    "money_management_rules": "None as a trading book.",
+    "stop_loss_rules": "None.",
+    "holding_horizon": "research, not a holding rule",
+    "rules_explicit_enough": false,
+    "data_needs": "Historical prices plus catalyst taxonomy.",
+    "backtestable_on_free_data": "no as a strategy (it is a study design)",
+    "caveats": "Do not treat study hits as a tradable signal.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "single-stock research",
+    "shortlist_rank": null
+  },
+  {
+    "id": "earnings-trade-analyzer",
+    "name": "Post-earnings 5-factor scorer (gap, pre-trend, volume, MA200, MA50)",
+    "skill": "earnings-trade-analyzer",
+    "companion_skills": [
+      "pead-screener"
+    ],
+    "paths": [
+      "skills/earnings-trade-analyzer/SKILL.md",
+      "skills/earnings-trade-analyzer/references/scoring_methodology.md"
+    ],
+    "rules_summary": "Scores recent post-earnings stocks: Gap Size 25%, Pre-Earnings Trend 30%, Volume Trend 20%, MA200 position 15%, MA50 position 10%, letter grade A-D. Complements PEAD but does not itself define weekly-candle entry, stop, or 2R exit.",
+    "money_management_rules": "None complete (ranking only).",
+    "stop_loss_rules": "None in the scoring methodology.",
+    "holding_horizon": "short to medium post-earnings window (not specified as a hold rule)",
+    "rules_explicit_enough": "Scoring yes; trade plan no.",
+    "data_needs": "FMP earnings + prices.",
+    "backtestable_on_free_data": "no as a standalone strategy (no exits); factors 2-5 are price-based if earnings dates exist",
+    "caveats": "Use as a filter on PEAD, not as a first backtest.",
+    "expected_trade_count": "n/a until exits are added",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null
+  },
+  {
+    "id": "us-undervalued-growth",
+    "name": "US undervalued-growth research screen (multi-factor rubric)",
+    "skill": "us-undervalued-growth-screener",
+    "companion_skills": [
+      "position-sizer"
+    ],
+    "paths": [
+      "skills/us-undervalued-growth-screener/SKILL.md",
+      "skills/us-undervalued-growth-screener/references/methodology.md",
+      "skills/us-undervalued-growth-screener/references/scoring-rubric.md"
+    ],
+    "rules_summary": "Analyst-style growth-at-a-reasonable-price rubric (revenue/EPS visibility, organic vs acquisition growth, valuation bands such as preferred forward valuation, P/E 21-30 with 20%+ per-share growth, etc.). Hard failures include non-positive FCF when applicable, negative ROIC, excessive leverage, unsupported extreme valuation, or negative revenue and per-share growth. Guideline misses do not automatically reject. Not a complete entry/stop/rebalance system.",
+    "money_management_rules": "Priority ranking, not portfolio heat or risk-per-trade.",
+    "stop_loss_rules": "None mechanical.",
+    "holding_horizon": "long-term research / accumulation (implied), not specified as a trade hold",
+    "rules_explicit_enough": "Partially — many scores are judgmental; not a mechanical backtest recipe as a whole.",
+    "data_needs": "FMP and substantial fundamental research (skill is FMP-paid).",
+    "backtestable_on_free_data": "no",
+    "caveats": "Easy to overfit qualitative scores. Survivorship and look-ahead in visibility fields.",
+    "expected_trade_count": "Low if used as a long-term watchlist.",
+    "etf_vs_single_stock": "single-stock",
+    "shortlist_rank": null
+  },
+  {
+    "id": "parabolic-short-planner",
+    "name": "Parabolic short trade planner",
+    "skill": "parabolic-short-trade-planner",
+    "companion_skills": [
+      "position-sizer"
+    ],
+    "paths": [
+      "skills/parabolic-short-trade-planner/SKILL.md",
+      "skills/parabolic-short-trade-planner/references/parabolic_short_methodology.md",
+      "skills/parabolic-short-trade-planner/references/short_invalidation_rules.md",
+      "skills/parabolic-short-trade-planner/references/short_risk_management.md",
+      "skills/parabolic-short-trade-planner/references/intraday_trigger_playbook.md"
+    ],
+    "rules_summary": "Plans short entries in parabolic extensions with invalidation and risk-management rules, including an intraday trigger playbook.",
+    "money_management_rules": "Short risk-management references exist (see short_risk_management.md); treat as a short-term tactical book.",
+    "stop_loss_rules": "Explicit invalidation rules in short_invalidation_rules.md (use that file as the stop/invalidate source; do not invent).",
+    "holding_horizon": "short-term / intraday-capable (intraday trigger playbook)",
+    "rules_explicit_enough": "Planner is rules-based, but the horizon is short.",
+    "data_needs": "FMP (inventory). Intraday path needs intraday bars.",
+    "backtestable_on_free_data": "partial on daily bars only; full playbook needs intraday",
+    "caveats": "Deprioritized: short-term and short-only, against a medium/long long-side accumulation preference. Short borrow costs are not necessarily modeled.",
+    "expected_trade_count": "Possibly >= 30 if the universe is wide; path-dependent.",
+    "etf_vs_single_stock": "single-stock (can apply to high-beta ETFs, but not written as an ETF book)",
+    "shortlist_rank": null
+  },
+  {
+    "id": "cot-shapiro-contrarian",
+    "name": "Shapiro COT crowding + news-failure + weekly confirmation gate",
+    "skill": "cot-contrarian-detector",
+    "companion_skills": [
+      "contrarian-setup-gate",
+      "news-reaction-failure-analyzer",
+      "technical-analyst"
+    ],
+    "paths": [
+      "skills/cot-contrarian-detector/SKILL.md",
+      "skills/cot-contrarian-detector/references/shapiro-methodology.md",
+      "skills/cot-contrarian-detector/references/cot-index-calculation.md",
+      "skills/contrarian-setup-gate/references/gate-decision-table.md",
+      "skills/news-reaction-failure-analyzer/references/news-failure-patterns.md"
+    ],
+    "rules_summary": "Jason Shapiro-style contrarian pipeline: detect crowded speculative COT positioning, require a news-reaction failure, then weekly price confirmation, synthesized by contrarian-setup-gate into one action. This is a futures/positioning workflow more than a US equity/ETF stock screen.",
+    "money_management_rules": "Gate produces an action, not a full heat/risk book for an equity portfolio.",
+    "stop_loss_rules": "Depends on the weekly confirmation / invalidation side of the pipeline, not a simple equity % stop in the detector intro.",
+    "holding_horizon": "medium-term (weekly confirmation), but the traded instruments are typically futures",
+    "rules_explicit_enough": "Pipeline is structured; not the first US stock/ETF backtest.",
+    "data_needs": "COT/CFTC plus prices; cot skill inventory lists FMP. News-failure analyzer also FMP.",
+    "backtestable_on_free_data": "partial at best (COT is public, but the full gate includes news reactions)",
+    "caveats": "Off the US stock/ETF mandate unless applied carefully to index futures/ETFs with a frozen subset of rules.",
+    "expected_trade_count": "Low (crowded COT extremes are infrequent); may fail >= 30.",
+    "etf_vs_single_stock": "futures / maybe index ETFs as a proxy",
+    "shortlist_rank": null
+  },
+  {
+    "id": "stanley-druckenmiller",
+    "name": "Druckenmiller-style investment philosophy / conviction matrix",
+    "skill": "stanley-druckenmiller-investment",
+    "companion_skills": [
+      "macro-regime-detector",
+      "exposure-coach"
+    ],
+    "paths": [
+      "skills/stanley-druckenmiller-investment/SKILL.md",
+      "skills/stanley-druckenmiller-investment/references/investment-philosophy.md",
+      "skills/stanley-druckenmiller-investment/references/conviction_matrix.md"
+    ],
+    "rules_summary": "Investment-philosophy and conviction-matrix guidance (concentrated, macro-aware). Not a mechanical entry/exit/rebalance recipe.",
+    "money_management_rules": "Conviction-based concentration is discussed qualitatively; not a backtestable heat formula in isolation.",
+    "stop_loss_rules": "Thesis invalidation, not a coded stop table.",
+    "holding_horizon": "medium to long (macro swings), discretionary",
+    "rules_explicit_enough": false,
+    "data_needs": "free / no API key (research / web), but not a price rule set",
+    "backtestable_on_free_data": "no (not mechanical)",
+    "caveats": "Do not invent a Druckenmiller strategy from case studies.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "discretionary, either",
+    "shortlist_rank": null
+  },
+  {
+    "id": "macro-regime-detector",
+    "name": "Macro regime detector (input to exposure-coach)",
+    "skill": "macro-regime-detector",
+    "companion_skills": [
+      "exposure-coach"
+    ],
+    "paths": [
+      "skills/macro-regime-detector/SKILL.md",
+      "skills/macro-regime-detector/references/regime_detection_methodology.md"
+    ],
+    "rules_summary": "Classifies macro regimes that exposure-coach later maps to ceilings. Not a standalone buy/sell system.",
+    "money_management_rules": "Indirect, via exposure-coach.",
+    "stop_loss_rules": "None.",
+    "holding_horizon": "medium to long regime",
+    "rules_explicit_enough": "Regime rules are documented in the methodology; still an input skill.",
+    "data_needs": "FMP (inventory).",
+    "backtestable_on_free_data": "partial if a free subset of indicators is frozen and documented",
+    "caveats": "Use as an input to shortlist #4 or exposure-coach, not a first standalone test.",
+    "expected_trade_count": "Few regime changes.",
+    "etf_vs_single_stock": "portfolio overlay",
+    "shortlist_rank": null
+  },
+  {
+    "id": "market-top-detector",
+    "name": "Market top detector (distribution / deterioration score)",
+    "skill": "market-top-detector",
+    "companion_skills": [
+      "ibd-distribution-day-monitor",
+      "exposure-coach",
+      "ftd-detector"
+    ],
+    "paths": [
+      "skills/market-top-detector/SKILL.md",
+      "skills/market-top-detector/references/market_top_methodology.md"
+    ],
+    "rules_summary": "Scores topping / deterioration risk. Methodology notes a 'normal' healthy market around 10-20 and 'early warning' around 25-40 (skills/market-top-detector/references/market_top_methodology.md). Complements FTD (conflict rules: FTD confirmed but top score still 60+ -> conflicting evidence; sizing still unassessed). Does not by itself define a complete money-managed ETF book.",
+    "money_management_rules": "Risk flag for exposure-coach (elevated/critical top risk cuts the ceiling). No standalone allocation table found as complete as the IBD TQQQ policy.",
+    "stop_loss_rules": "None complete.",
+    "holding_horizon": "medium-term regime",
+    "rules_explicit_enough": "Scoring is structured; treat as an overlay input.",
+    "data_needs": "FMP (inventory).",
+    "backtestable_on_free_data": "partial if the documented inputs are price/volume only; confirm against the methodology before coding",
+    "caveats": "Secondary to shortlist #1 / #4.",
+    "expected_trade_count": "Few if used as a binary top call.",
+    "etf_vs_single_stock": "index / ETF overlay",
+    "shortlist_rank": null
+  },
+  {
+    "id": "finviz-screener",
+    "name": "Finviz filter presets (generic screen runner)",
+    "skill": "finviz-screener",
+    "companion_skills": [],
+    "paths": [
+      "skills/finviz-screener/SKILL.md",
+      "skills/finviz-screener/references/finviz_screener_filters.md"
+    ],
+    "rules_summary": "A Finviz Elite screen runner / filter catalog, not one frozen trading strategy.",
+    "money_management_rules": "None inherent.",
+    "stop_loss_rules": "None.",
+    "holding_horizon": "n/a",
+    "rules_explicit_enough": "Filters are explicit if a preset is chosen; no default complete strategy.",
+    "data_needs": "Finviz Elite (paid) in typical use.",
+    "backtestable_on_free_data": "no",
+    "caveats": "A tool, not a strategy to import first.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "usually single-stock screens",
+    "shortlist_rank": null
+  },
+  {
+    "id": "institutional-flow-13f",
+    "name": "Institutional 13F flow tracker",
+    "skill": "institutional-flow-tracker",
+    "companion_skills": [
+      "canslim-screener",
+      "exposure-coach"
+    ],
+    "paths": [
+      "skills/institutional-flow-tracker/SKILL.md",
+      "skills/institutional-flow-tracker/references/13f_filings_guide.md",
+      "skills/institutional-flow-tracker/references/interpretation_framework.md"
+    ],
+    "rules_summary": "Tracks 13F / institutional ownership changes as a confirmation input. 13Fs are lagged (about 45 days after quarter-end) and are not a complete trade plan.",
+    "money_management_rules": "None complete.",
+    "stop_loss_rules": "None.",
+    "holding_horizon": "long lag; not a swing trigger",
+    "rules_explicit_enough": false,
+    "data_needs": "FMP (inventory).",
+    "backtestable_on_free_data": "no (and lag/look-ahead must be handled carefully even with 13F data)",
+    "caveats": "Easy to leak look-ahead if filing dates are ignored.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "single-stock confirmation",
+    "shortlist_rank": null
+  },
+  {
+    "id": "sector-analyst-rotation",
+    "name": "Sector analyst / rotation notes",
+    "skill": "sector-analyst",
+    "companion_skills": [
+      "theme-detector",
+      "exposure-coach"
+    ],
+    "paths": [
+      "skills/sector-analyst/SKILL.md",
+      "skills/sector-analyst/references/sector_rotation.md"
+    ],
+    "rules_summary": "Sector leadership and rotation commentary. No frozen relative-momentum rebalance rule (e.g. no 'hold top 3 sectors, rebalance monthly') was found as a complete mechanical strategy in the sections reviewed.",
+    "money_management_rules": "None complete.",
+    "stop_loss_rules": "None.",
+    "holding_horizon": "medium-term (if used as rotation), but not specified as a coded book",
+    "rules_explicit_enough": false,
+    "data_needs": "Inventory: free / no API key (skill-dependent sources).",
+    "backtestable_on_free_data": "not as written — would require inventing a rotation rule, which this review must not do",
+    "caveats": "A future dual-momentum / sector ETF rotation would be a user-defined strategy, not a pack import, unless a later read of sector_rotation.md is turned into cited numeric rules.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "sector ETFs would be the natural implementation, if rules were added later",
+    "shortlist_rank": null
+  },
+  {
+    "id": "uptrend-analyzer",
+    "name": "Uptrend participation analyzer (input)",
+    "skill": "uptrend-analyzer",
+    "companion_skills": [
+      "breadth-chart-analyst",
+      "exposure-coach"
+    ],
+    "paths": [
+      "skills/uptrend-analyzer/SKILL.md",
+      "skills/uptrend-analyzer/references/uptrend_methodology.md"
+    ],
+    "rules_summary": "Measures the US market uptrend-stock ratio / participation used by breadth and exposure-coach (e.g. regime map cites participation >40%, 25-40%, <20%). Input skill.",
+    "money_management_rules": "Indirect via exposure-coach / breadth-chart-analyst.",
+    "stop_loss_rules": "None.",
+    "holding_horizon": "n/a (indicator)",
+    "rules_explicit_enough": "As an indicator, yes; as a standalone strategy, no.",
+    "data_needs": "Inventory: free / no API key (public uptrend dashboard CSVs in the breadth family).",
+    "backtestable_on_free_data": "as an input to shortlist #4, yes",
+    "caveats": "Do not treat the analyzer as a separate strategy from the breadth exposure system.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "market overlay",
+    "shortlist_rank": null
+  },
+  {
+    "id": "crypto-regime",
+    "name": "Crypto regime analyzer (0-100 score)",
+    "skill": "crypto-regime-analyzer",
+    "companion_skills": [],
+    "paths": [
+      "skills/crypto-regime-analyzer/SKILL.md",
+      "skills/crypto-regime-analyzer/references/crypto_regime_methodology.md"
+    ],
+    "rules_summary": "Free CoinGecko + Binance funding composite 0-100 crypto regime score. Out of the US stock/ETF mandate.",
+    "money_management_rules": "Regime score may imply risk-on/off for crypto, but it is out of scope here.",
+    "stop_loss_rules": "Not reviewed as a US equity stop system.",
+    "holding_horizon": "n/a for this project",
+    "rules_explicit_enough": "Likely yes for crypto, but out of scope.",
+    "data_needs": "free public crypto data",
+    "backtestable_on_free_data": "out of scope (not US stocks/ETFs)",
+    "caveats": "Excluded from the shortlist because the request is US stocks and ETFs.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "crypto",
+    "shortlist_rank": null
+  },
+  {
+    "id": "options-strategy-advisor",
+    "name": "Options strategy advisor",
+    "skill": "options-strategy-advisor",
+    "companion_skills": [],
+    "paths": [
+      "skills/options-strategy-advisor/SKILL.md"
+    ],
+    "rules_summary": "Advisor for choosing option structures. Not a single mechanical stock/ETF backtest recipe.",
+    "money_management_rules": "Structure-dependent; not imported as a first equity strategy.",
+    "stop_loss_rules": "Structure-dependent.",
+    "holding_horizon": "varies (often shorter than the preferred horizon)",
+    "rules_explicit_enough": "Not one frozen strategy.",
+    "data_needs": "FMP (inventory); options surfaces generally not free/yfinance-complete.",
+    "backtestable_on_free_data": "no",
+    "caveats": "Out of the first-wave stock/ETF cash backtests.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "options on stocks/ETFs",
+    "shortlist_rank": null
+  }
+]

@@ -1,0 +1,354 @@
+{
+  "generated": "2026-11-30 07:30 KST (Asia/Seoul)",
+  "rules": {
+    "sources": [
+      "skills/market-breadth-analyzer/references/breadth_analysis_methodology.md"
+    ],
+    "proxy": "0.5 * pct(sector ETFs > SMA200) + 0.5 * pct(> SMA50), 9 SPDRs",
+    "added_rule": "12% trailing peak on SPY sleeve cuts exposure to 25% until SPY close > 50-SMA",
+    "band_midpoints": [
+      0.95,
+      0.825,
+      0.675,
+      0.5,
+      0.325
+    ]
+  },
+  "runs": [
+    {
+      "metrics": {
+        "name": "B&H SPY",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 1259626.78,
+        "total_return_pct": 1159.63,
+        "cagr_pct": 11.18,
+        "max_drawdown_pct": -55.19,
+        "sharpe": 0.66,
+        "calmar": 0.2,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long SPY from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_SPY",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H QQQ",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 3124137.05,
+        "total_return_pct": 3024.14,
+        "cagr_pct": 15.49,
+        "max_drawdown_pct": -53.4,
+        "sharpe": 0.77,
+        "calmar": 0.29,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long QQQ from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_QQQ",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "60/40 SPY/IEF monthly",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 673221.16,
+        "total_return_pct": 573.22,
+        "cagr_pct": 8.31,
+        "max_drawdown_pct": -32.55,
+        "sharpe": 0.81,
+        "calmar": 0.26,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 60.0,
+        "notes": "60% SPY / 40% IEF, rebalance first session of each month at open, 287 rebalances.",
+        "rebalances": 287,
+        "tag": "bh_6040",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "Breadth proxy official+added stop",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 487811.49,
+        "total_return_pct": 387.81,
+        "cagr_pct": 6.86,
+        "max_drawdown_pct": -29.53,
+        "sharpe": 0.66,
+        "calmar": 0.23,
+        "num_trades": 2448,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 77.61,
+        "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+        "n_increases": 2433,
+        "n_decreases": 3114,
+        "n_added_stops": 15,
+        "n_cb_blocks": 22,
+        "num_parameters": 3,
+        "added_trail_pct": 12.0,
+        "policy_actions": 5562,
+        "tag": "breadth",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    },
+    {
+      "metrics": {
+        "name": "Breadth proxy IS",
+        "start": "2003-01-02",
+        "end": "2015-12-31",
+        "fee": 0.0014,
+        "equity_final": 207682.56,
+        "total_return_pct": 107.68,
+        "cagr_pct": 5.79,
+        "max_drawdown_pct": -29.53,
+        "sharpe": 0.57,
+        "calmar": 0.2,
+        "num_trades": 1316,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 77.03,
+        "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+        "n_increases": 1308,
+        "n_decreases": 1684,
+        "n_added_stops": 8,
+        "n_cb_blocks": 12,
+        "num_parameters": 3,
+        "added_trail_pct": 12.0,
+        "policy_actions": 3000,
+        "tag": "breadth_is",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    },
+    {
+      "metrics": {
+        "name": "Breadth proxy OOS",
+        "start": "2016-01-04",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 242784.44,
+        "total_return_pct": 142.78,
+        "cagr_pct": 8.48,
+        "max_drawdown_pct": -22.81,
+        "sharpe": 0.8,
+        "calmar": 0.37,
+        "num_trades": 1129,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 78.45,
+        "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+        "n_increases": 1123,
+        "n_decreases": 1420,
+        "n_added_stops": 6,
+        "n_cb_blocks": 10,
+        "num_parameters": 3,
+        "added_trail_pct": 12.0,
+        "policy_actions": 2549,
+        "tag": "breadth_oos",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    },
+    {
+      "metrics": {
+        "name": "Breadth proxy 2x costs",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 372129.87,
+        "total_return_pct": 272.13,
+        "cagr_pct": 5.65,
+        "max_drawdown_pct": -31.15,
+        "sharpe": 0.56,
+        "calmar": 0.18,
+        "num_trades": 2393,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 77.61,
+        "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+        "n_increases": 2378,
+        "n_decreases": 3160,
+        "n_added_stops": 15,
+        "n_cb_blocks": 22,
+        "num_parameters": 3,
+        "added_trail_pct": 12.0,
+        "policy_actions": 5553,
+        "tag": "breadth_stress",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    },
+    {
+      "metrics": {
+        "name": "Breadth proxy bands only (no added stop)",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 513334.24,
+        "total_return_pct": 413.33,
+        "cagr_pct": 7.08,
+        "max_drawdown_pct": -33.87,
+        "sharpe": 0.65,
+        "calmar": 0.21,
+        "num_trades": 2633,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 80.23,
+        "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+        "n_increases": 2633,
+        "n_decreases": 3300,
+        "n_added_stops": 0,
+        "n_cb_blocks": 36,
+        "num_parameters": 3,
+        "added_trail_pct": 12.0,
+        "policy_actions": 5933,
+        "tag": "breadth_nostop",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    }
+  ],
+  "robustness_grid": [
+    {
+      "name": "grid trail=8%",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 439250.6,
+      "total_return_pct": 339.25,
+      "cagr_pct": 6.39,
+      "max_drawdown_pct": -28.25,
+      "sharpe": 0.64,
+      "calmar": 0.23,
+      "num_trades": 2333,
+      "win_rate_pct": null,
+      "avg_win_pct": null,
+      "avg_loss_pct": null,
+      "exposure_pct": 75.23,
+      "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+      "n_increases": 2304,
+      "n_decreases": 2975,
+      "n_added_stops": 29,
+      "n_cb_blocks": 18,
+      "num_parameters": 3,
+      "added_trail_pct": 8.0,
+      "policy_actions": 5308
+    },
+    {
+      "name": "grid trail=12%",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 487811.49,
+      "total_return_pct": 387.81,
+      "cagr_pct": 6.86,
+      "max_drawdown_pct": -29.53,
+      "sharpe": 0.66,
+      "calmar": 0.23,
+      "num_trades": 2448,
+      "win_rate_pct": null,
+      "avg_win_pct": null,
+      "avg_loss_pct": null,
+      "exposure_pct": 77.61,
+      "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+      "n_increases": 2433,
+      "n_decreases": 3114,
+      "n_added_stops": 15,
+      "n_cb_blocks": 22,
+      "num_parameters": 3,
+      "added_trail_pct": 12.0,
+      "policy_actions": 5562
+    },
+    {
+      "name": "grid trail=16%",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 500462.54,
+      "total_return_pct": 400.46,
+      "cagr_pct": 6.97,
+      "max_drawdown_pct": -26.98,
+      "sharpe": 0.67,
+      "calmar": 0.26,
+      "num_trades": 2502,
+      "win_rate_pct": null,
+      "avg_win_pct": null,
+      "avg_loss_pct": null,
+      "exposure_pct": 78.35,
+      "notes": "FREE PROXY of 9 sector ETFs; added 12% SPY-sleeve trail to 25% until >50SMA. Midpoints of skill bands.",
+      "n_increases": 2493,
+      "n_decreases": 3166,
+      "n_added_stops": 9,
+      "n_cb_blocks": 22,
+      "num_parameters": 3,
+      "added_trail_pct": 16.0,
+      "policy_actions": 5668
+    }
+  ]
+}

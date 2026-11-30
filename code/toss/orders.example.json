@@ -1,0 +1,14 @@
+{
+  "account_seq": "SET_VIA_ENV_OR_REPLACE",
+  "commission_rate_us": 0.001,
+  "orders": [
+    {
+      "id": "ex-sell-1",
+      "symbol": "AAPL",
+      "side": "SELL",
+      "orderType": "MARKET",
+      "quantity": 1,
+      "max_est_usd": 1000
+    }
+  ]
+}

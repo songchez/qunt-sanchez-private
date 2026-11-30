@@ -1,0 +1,1302 @@
+{
+  "ran_at_kst": "2026-11-30 06:48 KST (Asia/Seoul)",
+  "hypothesis": "A long-only SMA crossover on SPY, fully invested when the fast SMA is above the slow SMA and in cash otherwise, beats buy-and-hold on a risk-adjusted basis after realistic costs by cutting bear-market damage.",
+  "why_this_strategy": "Extends the earlier SPY SMA smoke test. SMA 50/200 and monthly dual momentum usually produce too few trades for the skill's 30-trade minimum. SMA 10/20 is the canonical backtesting.py example, uses two round-number parameters, and generates enough trades to score. 20/50 and 50/200 remain in the robustness grid.",
+  "rules": {
+    "ticker": "SPY",
+    "baseline": "10/20",
+    "signal": "crossover of daily close SMAs",
+    "fill": "next session open",
+    "position": "100% long or 100% cash; no short, no stop, no target",
+    "data": "yfinance auto_adjust=True",
+    "test_window": "2015-01-01 \u2192 2026-11-27",
+    "warmup_from": "2008-01-02",
+    "bars_in_test": 2994
+  },
+  "costs": {
+    "realistic_per_side": 0.0014,
+    "stress_per_side": 0.0028,
+    "note": "0.10% commission + 0.04% slippage (2x typical mega-cap 0.02%); stress is 2x that."
+  },
+  "buy_and_hold": {
+    "fast": 0,
+    "slow": 0,
+    "fee": 0.0014,
+    "start": "2015-01-02",
+    "end": "2026-11-27",
+    "equity_final": 427099.19,
+    "total_return_pct": 327.1,
+    "cagr_pct": 12.97,
+    "max_drawdown_pct": -33.72,
+    "sharpe": 0.78,
+    "num_trades": 1,
+    "win_rate_pct": 100.0,
+    "avg_win_pct": 327.1,
+    "avg_loss_pct": null,
+    "exposure_pct": 100.0
+  },
+  "baseline_realistic": {
+    "fast": 10,
+    "slow": 20,
+    "fee": 0.0014,
+    "start": "2015-01-02",
+    "end": "2026-11-27",
+    "equity_final": 152436.97,
+    "total_return_pct": 52.44,
+    "cagr_pct": 3.61,
+    "max_drawdown_pct": -21.89,
+    "sharpe": 0.38,
+    "num_trades": 70,
+    "win_rate_pct": 44.29,
+    "avg_win_pct": 5.4,
+    "avg_loss_pct": 2.92,
+    "exposure_pct": 69.2
+  },
+  "baseline_stress": {
+    "fast": 10,
+    "slow": 20,
+    "fee": 0.0028,
+    "start": "2015-01-02",
+    "end": "2026-11-27",
+    "equity_final": 125304.94,
+    "total_return_pct": 25.3,
+    "cagr_pct": 1.91,
+    "max_drawdown_pct": -23.08,
+    "sharpe": 0.23,
+    "num_trades": 70,
+    "win_rate_pct": 41.43,
+    "avg_win_pct": 5.47,
+    "avg_loss_pct": 3.05,
+    "exposure_pct": 69.2
+  },
+  "sma_20_50": {
+    "fast": 20,
+    "slow": 50,
+    "fee": 0.0014,
+    "start": "2015-01-02",
+    "end": "2026-11-27",
+    "equity_final": 237114.15,
+    "total_return_pct": 137.11,
+    "cagr_pct": 7.52,
+    "max_drawdown_pct": -28.81,
+    "sharpe": 0.7,
+    "num_trades": 28,
+    "win_rate_pct": 60.71,
+    "avg_win_pct": 7.79,
+    "avg_loss_pct": 3.35,
+    "exposure_pct": 73.1
+  },
+  "sma_50_200": {
+    "fast": 50,
+    "slow": 200,
+    "fee": 0.0014,
+    "start": "2015-01-02",
+    "end": "2026-11-27",
+    "equity_final": 233446.63,
+    "total_return_pct": 133.45,
+    "cagr_pct": 7.38,
+    "max_drawdown_pct": -33.72,
+    "sharpe": 0.55,
+    "num_trades": 7,
+    "win_rate_pct": 57.14,
+    "avg_win_pct": 31.62,
+    "avg_loss_pct": 7.81,
+    "exposure_pct": 82.4
+  },
+  "parameter_grid": [
+    {
+      "fast": 10,
+      "slow": 100,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 289928.43,
+      "total_return_pct": 189.93,
+      "cagr_pct": 9.36,
+      "max_drawdown_pct": -22.21,
+      "sharpe": 0.83,
+      "num_trades": 18,
+      "win_rate_pct": 61.11,
+      "avg_win_pct": 13.5,
+      "avg_loss_pct": 3.52,
+      "exposure_pct": 80.0
+    },
+    {
+      "fast": 10,
+      "slow": 200,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 258960.13,
+      "total_return_pct": 158.96,
+      "cagr_pct": 8.32,
+      "max_drawdown_pct": -20.89,
+      "sharpe": 0.7,
+      "num_trades": 12,
+      "win_rate_pct": 58.33,
+      "avg_win_pct": 19.13,
+      "avg_loss_pct": 4.33,
+      "exposure_pct": 83.7
+    },
+    {
+      "fast": 50,
+      "slow": 150,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 257296.33,
+      "total_return_pct": 157.3,
+      "cagr_pct": 8.26,
+      "max_drawdown_pct": -33.72,
+      "sharpe": 0.62,
+      "num_trades": 10,
+      "win_rate_pct": 70.0,
+      "avg_win_pct": 18.33,
+      "avg_loss_pct": 6.19,
+      "exposure_pct": 81.9
+    },
+    {
+      "fast": 20,
+      "slow": 200,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 255227.7,
+      "total_return_pct": 155.23,
+      "cagr_pct": 8.19,
+      "max_drawdown_pct": -32.22,
+      "sharpe": 0.65,
+      "num_trades": 10,
+      "win_rate_pct": 60.0,
+      "avg_win_pct": 23.73,
+      "avg_loss_pct": 6.5,
+      "exposure_pct": 83.4
+    },
+    {
+      "fast": 20,
+      "slow": 50,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 237114.15,
+      "total_return_pct": 137.11,
+      "cagr_pct": 7.52,
+      "max_drawdown_pct": -28.81,
+      "sharpe": 0.7,
+      "num_trades": 28,
+      "win_rate_pct": 60.71,
+      "avg_win_pct": 7.79,
+      "avg_loss_pct": 3.35,
+      "exposure_pct": 73.1
+    },
+    {
+      "fast": 50,
+      "slow": 200,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 233446.63,
+      "total_return_pct": 133.45,
+      "cagr_pct": 7.38,
+      "max_drawdown_pct": -33.72,
+      "sharpe": 0.55,
+      "num_trades": 7,
+      "win_rate_pct": 57.14,
+      "avg_win_pct": 31.62,
+      "avg_loss_pct": 7.81,
+      "exposure_pct": 82.4
+    },
+    {
+      "fast": 30,
+      "slow": 150,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 228058.64,
+      "total_return_pct": 128.06,
+      "cagr_pct": 7.17,
+      "max_drawdown_pct": -31.45,
+      "sharpe": 0.58,
+      "num_trades": 10,
+      "win_rate_pct": 70.0,
+      "avg_win_pct": 17.31,
+      "avg_loss_pct": 7.37,
+      "exposure_pct": 82.3
+    },
+    {
+      "fast": 30,
+      "slow": 200,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 225727.86,
+      "total_return_pct": 125.73,
+      "cagr_pct": 7.08,
+      "max_drawdown_pct": -35.37,
+      "sharpe": 0.56,
+      "num_trades": 7,
+      "win_rate_pct": 57.14,
+      "avg_win_pct": 32.18,
+      "avg_loss_pct": 9.29,
+      "exposure_pct": 83.0
+    },
+    {
+      "fast": 10,
+      "slow": 150,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 225220.11,
+      "total_return_pct": 125.22,
+      "cagr_pct": 7.06,
+      "max_drawdown_pct": -25.41,
+      "sharpe": 0.62,
+      "num_trades": 16,
+      "win_rate_pct": 50.0,
+      "avg_win_pct": 16.31,
+      "avg_loss_pct": 3.98,
+      "exposure_pct": 83.0
+    },
+    {
+      "fast": 10,
+      "slow": 50,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 209547.62,
+      "total_return_pct": 109.55,
+      "cagr_pct": 6.41,
+      "max_drawdown_pct": -16.07,
+      "sharpe": 0.63,
+      "num_trades": 39,
+      "win_rate_pct": 51.28,
+      "avg_win_pct": 6.31,
+      "avg_loss_pct": 2.31,
+      "exposure_pct": 73.0
+    },
+    {
+      "fast": 20,
+      "slow": 100,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 208566.44,
+      "total_return_pct": 108.57,
+      "cagr_pct": 6.37,
+      "max_drawdown_pct": -27.09,
+      "sharpe": 0.56,
+      "num_trades": 15,
+      "win_rate_pct": 60.0,
+      "avg_win_pct": 15.07,
+      "avg_loss_pct": 7.36,
+      "exposure_pct": 80.4
+    },
+    {
+      "fast": 20,
+      "slow": 150,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 207974.74,
+      "total_return_pct": 107.97,
+      "cagr_pct": 6.35,
+      "max_drawdown_pct": -33.52,
+      "sharpe": 0.53,
+      "num_trades": 12,
+      "win_rate_pct": 50.0,
+      "avg_win_pct": 21.37,
+      "avg_loss_pct": 6.04,
+      "exposure_pct": 82.4
+    },
+    {
+      "fast": 30,
+      "slow": 50,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 197827.83,
+      "total_return_pct": 97.83,
+      "cagr_pct": 5.9,
+      "max_drawdown_pct": -32.62,
+      "sharpe": 0.55,
+      "num_trades": 29,
+      "win_rate_pct": 55.17,
+      "avg_win_pct": 9.06,
+      "avg_loss_pct": 4.93,
+      "exposure_pct": 72.3
+    },
+    {
+      "fast": 30,
+      "slow": 100,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 184420.24,
+      "total_return_pct": 84.42,
+      "cagr_pct": 5.28,
+      "max_drawdown_pct": -33.27,
+      "sharpe": 0.45,
+      "num_trades": 13,
+      "win_rate_pct": 53.85,
+      "avg_win_pct": 16.73,
+      "avg_loss_pct": 6.82,
+      "exposure_pct": 80.3
+    },
+    {
+      "fast": 50,
+      "slow": 100,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 169838.43,
+      "total_return_pct": 69.84,
+      "cagr_pct": 4.55,
+      "max_drawdown_pct": -34.23,
+      "sharpe": 0.39,
+      "num_trades": 12,
+      "win_rate_pct": 50.0,
+      "avg_win_pct": 18.29,
+      "avg_loss_pct": 7.05,
+      "exposure_pct": 78.9
+    },
+    {
+      "fast": 10,
+      "slow": 20,
+      "fee": 0.0014,
+      "start": "2015-01-02",
+      "end": "2026-11-27",
+      "equity_final": 152436.97,
+      "total_return_pct": 52.44,
+      "cagr_pct": 3.61,
+      "max_drawdown_pct": -21.89,
+      "sharpe": 0.38,
+      "num_trades": 70,
+      "win_rate_pct": 44.29,
+      "avg_win_pct": 5.4,
+      "avg_loss_pct": 2.92,
+      "exposure_pct": 69.2
+    }
+  ],
+  "year_by_year": [
+    {
+      "year": 2015,
+      "strategy": {
+        "cagr_pct": -11.95,
+        "total_return_pct": -11.89,
+        "max_drawdown_pct": -13.68,
+        "sharpe": -1.22,
+        "num_trades": 11
+      },
+      "buy_and_hold": {
+        "cagr_pct": 0.54,
+        "total_return_pct": 0.54,
+        "max_drawdown_pct": -11.91,
+        "sharpe": 0.15
+      }
+    },
+    {
+      "year": 2016,
+      "strategy": {
+        "cagr_pct": 5.07,
+        "total_return_pct": 5.01,
+        "max_drawdown_pct": -6.27,
+        "sharpe": 0.68,
+        "num_trades": 7
+      },
+      "buy_and_hold": {
+        "cagr_pct": 13.74,
+        "total_return_pct": 13.57,
+        "max_drawdown_pct": -9.19,
+        "sharpe": 1.04
+      }
+    },
+    {
+      "year": 2017,
+      "strategy": {
+        "cagr_pct": 13.84,
+        "total_return_pct": 13.63,
+        "max_drawdown_pct": -4.55,
+        "sharpe": 2.25,
+        "num_trades": 6
+      },
+      "buy_and_hold": {
+        "cagr_pct": 20.88,
+        "total_return_pct": 20.55,
+        "max_drawdown_pct": -2.61,
+        "sharpe": 2.84
+      }
+    },
+    {
+      "year": 2018,
+      "strategy": {
+        "cagr_pct": -12.64,
+        "total_return_pct": -12.57,
+        "max_drawdown_pct": -18.17,
+        "sharpe": -1.32,
+        "num_trades": 7
+      },
+      "buy_and_hold": {
+        "cagr_pct": -5.22,
+        "total_return_pct": -5.18,
+        "max_drawdown_pct": -19.35,
+        "sharpe": -0.24
+      }
+    },
+    {
+      "year": 2019,
+      "strategy": {
+        "cagr_pct": 16.36,
+        "total_return_pct": 16.25,
+        "max_drawdown_pct": -6.71,
+        "sharpe": 1.76,
+        "num_trades": 4
+      },
+      "buy_and_hold": {
+        "cagr_pct": 33.19,
+        "total_return_pct": 32.95,
+        "max_drawdown_pct": -6.62,
+        "sharpe": 2.22
+      }
+    },
+    {
+      "year": 2020,
+      "strategy": {
+        "cagr_pct": 6.63,
+        "total_return_pct": 6.61,
+        "max_drawdown_pct": -17.73,
+        "sharpe": 0.43,
+        "num_trades": 6
+      },
+      "buy_and_hold": {
+        "cagr_pct": 17.45,
+        "total_return_pct": 17.39,
+        "max_drawdown_pct": -33.72,
+        "sharpe": 0.64
+      }
+    },
+    {
+      "year": 2021,
+      "strategy": {
+        "cagr_pct": 15.05,
+        "total_return_pct": 14.86,
+        "max_drawdown_pct": -5.31,
+        "sharpe": 1.48,
+        "num_trades": 5
+      },
+      "buy_and_hold": {
+        "cagr_pct": 28.25,
+        "total_return_pct": 27.88,
+        "max_drawdown_pct": -5.11,
+        "sharpe": 2.12
+      }
+    },
+    {
+      "year": 2022,
+      "strategy": {
+        "cagr_pct": -14.84,
+        "total_return_pct": -14.68,
+        "max_drawdown_pct": -20.28,
+        "sharpe": -1.0,
+        "num_trades": 6
+      },
+      "buy_and_hold": {
+        "cagr_pct": -18.83,
+        "total_return_pct": -18.63,
+        "max_drawdown_pct": -24.5,
+        "sharpe": -0.74
+      }
+    },
+    {
+      "year": 2023,
+      "strategy": {
+        "cagr_pct": 12.67,
+        "total_return_pct": 12.48,
+        "max_drawdown_pct": -9.54,
+        "sharpe": 1.26,
+        "num_trades": 7
+      },
+      "buy_and_hold": {
+        "cagr_pct": 25.6,
+        "total_return_pct": 25.19,
+        "max_drawdown_pct": -9.97,
+        "sharpe": 1.88
+      }
+    },
+    {
+      "year": 2024,
+      "strategy": {
+        "cagr_pct": 9.6,
+        "total_return_pct": 9.57,
+        "max_drawdown_pct": -7.77,
+        "sharpe": 0.98,
+        "num_trades": 6
+      },
+      "buy_and_hold": {
+        "cagr_pct": 25.47,
+        "total_return_pct": 25.37,
+        "max_drawdown_pct": -8.41,
+        "sharpe": 1.87
+      }
+    },
+    {
+      "year": 2025,
+      "strategy": {
+        "cagr_pct": 0.32,
+        "total_return_pct": 0.32,
+        "max_drawdown_pct": -16.52,
+        "sharpe": 0.09,
+        "num_trades": 6
+      },
+      "buy_and_hold": {
+        "cagr_pct": 16.84,
+        "total_return_pct": 16.73,
+        "max_drawdown_pct": -18.76,
+        "sharpe": 0.95
+      }
+    },
+    {
+      "year": 2026,
+      "strategy": {
+        "cagr_pct": 6.73,
+        "total_return_pct": 6.04,
+        "max_drawdown_pct": -4.49,
+        "sharpe": 0.88,
+        "num_trades": 6
+      },
+      "buy_and_hold": {
+        "cagr_pct": 7.51,
+        "total_return_pct": 6.74,
+        "max_drawdown_pct": -11.46,
+        "sharpe": 0.58
+      }
+    }
+  ],
+  "positive_years": 9,
+  "years_tested_count": 12,
+  "walk_forward": {
+    "windows": [
+      {
+        "is_start": "2015-01-01",
+        "is_end": "2017-12-31",
+        "oos_start": "2018-01-01",
+        "oos_end": "2018-12-31",
+        "chosen": "20/50",
+        "is": {
+          "fast": 20,
+          "slow": 50,
+          "fee": 0.0014,
+          "start": "2015-01-02",
+          "end": "2017-12-29",
+          "equity_final": 124364.44,
+          "total_return_pct": 24.36,
+          "cagr_pct": 7.57,
+          "max_drawdown_pct": -5.9,
+          "sharpe": 0.92,
+          "num_trades": 10,
+          "win_rate_pct": 60.0,
+          "avg_win_pct": 4.53,
+          "avg_loss_pct": 1.14,
+          "exposure_pct": 74.8
+        },
+        "oos": {
+          "fast": 20,
+          "slow": 50,
+          "fee": 0.0014,
+          "start": "2018-01-02",
+          "end": "2018-12-31",
+          "equity_final": 105654.69,
+          "total_return_pct": 5.65,
+          "cagr_pct": 5.69,
+          "max_drawdown_pct": -10.1,
+          "sharpe": 0.57,
+          "num_trades": 2,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 2.79,
+          "avg_loss_pct": null,
+          "exposure_pct": 59.0
+        },
+        "oos_buy_and_hold_return_pct": -5.18,
+        "oos_buy_and_hold_cagr_pct": -5.22,
+        "grid_top3": [
+          {
+            "pair": "20/50",
+            "is_cagr_pct": 7.57
+          },
+          {
+            "pair": "30/150",
+            "is_cagr_pct": 7.11
+          },
+          {
+            "pair": "20/200",
+            "is_cagr_pct": 6.91
+          }
+        ]
+      },
+      {
+        "is_start": "2016-01-01",
+        "is_end": "2018-12-31",
+        "oos_start": "2019-01-01",
+        "oos_end": "2019-12-31",
+        "chosen": "20/200",
+        "is": {
+          "fast": 20,
+          "slow": 200,
+          "fee": 0.0014,
+          "start": "2016-01-04",
+          "end": "2018-12-31",
+          "equity_final": 137582.43,
+          "total_return_pct": 37.58,
+          "cagr_pct": 11.26,
+          "max_drawdown_pct": -10.1,
+          "sharpe": 1.06,
+          "num_trades": 2,
+          "win_rate_pct": 50.0,
+          "avg_win_pct": 41.61,
+          "avg_loss_pct": 2.85,
+          "exposure_pct": 88.3
+        },
+        "oos": {
+          "fast": 20,
+          "slow": 200,
+          "fee": 0.0014,
+          "start": "2019-01-02",
+          "end": "2019-12-31",
+          "equity_final": 123788.5,
+          "total_return_pct": 17.16,
+          "cagr_pct": 17.28,
+          "max_drawdown_pct": -6.62,
+          "sharpe": 1.48,
+          "num_trades": 1,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 17.16,
+          "avg_loss_pct": null,
+          "exposure_pct": 85.3
+        },
+        "oos_buy_and_hold_return_pct": 32.95,
+        "oos_buy_and_hold_cagr_pct": 33.19,
+        "grid_top3": [
+          {
+            "pair": "20/200",
+            "is_cagr_pct": 11.26
+          },
+          {
+            "pair": "20/50",
+            "is_cagr_pct": 11.21
+          },
+          {
+            "pair": "30/50",
+            "is_cagr_pct": 10.67
+          }
+        ]
+      },
+      {
+        "is_start": "2017-01-01",
+        "is_end": "2019-12-31",
+        "oos_start": "2020-01-01",
+        "oos_end": "2020-12-31",
+        "chosen": "50/150",
+        "is": {
+          "fast": 50,
+          "slow": 150,
+          "fee": 0.0014,
+          "start": "2017-01-03",
+          "end": "2019-12-31",
+          "equity_final": 147374.69,
+          "total_return_pct": 47.37,
+          "cagr_pct": 13.85,
+          "max_drawdown_pct": -10.1,
+          "sharpe": 1.21,
+          "num_trades": 3,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 14.15,
+          "avg_loss_pct": null,
+          "exposure_pct": 89.8
+        },
+        "oos": {
+          "fast": 50,
+          "slow": 150,
+          "fee": 0.0014,
+          "start": "2020-01-02",
+          "end": "2020-12-31",
+          "equity_final": 115859.27,
+          "total_return_pct": -6.41,
+          "cagr_pct": -6.43,
+          "max_drawdown_pct": -33.72,
+          "sharpe": -0.09,
+          "num_trades": 2,
+          "win_rate_pct": 50.0,
+          "avg_win_pct": 19.2,
+          "avg_loss_pct": 21.48,
+          "exposure_pct": 73.1
+        },
+        "oos_buy_and_hold_return_pct": 17.39,
+        "oos_buy_and_hold_cagr_pct": 17.45,
+        "grid_top3": [
+          {
+            "pair": "50/150",
+            "is_cagr_pct": 13.85
+          },
+          {
+            "pair": "20/200",
+            "is_cagr_pct": 13.64
+          },
+          {
+            "pair": "20/150",
+            "is_cagr_pct": 13.48
+          }
+        ]
+      },
+      {
+        "is_start": "2018-01-01",
+        "is_end": "2020-12-31",
+        "oos_start": "2021-01-01",
+        "oos_end": "2021-12-31",
+        "chosen": "20/50",
+        "is": {
+          "fast": 20,
+          "slow": 50,
+          "fee": 0.0014,
+          "start": "2018-01-02",
+          "end": "2020-12-31",
+          "equity_final": 141885.82,
+          "total_return_pct": 41.89,
+          "cagr_pct": 12.39,
+          "max_drawdown_pct": -12.44,
+          "sharpe": 0.94,
+          "num_trades": 7,
+          "win_rate_pct": 85.71,
+          "avg_win_pct": 6.21,
+          "avg_loss_pct": 0.41,
+          "exposure_pct": 71.3
+        },
+        "oos": {
+          "fast": 20,
+          "slow": 50,
+          "fee": 0.0014,
+          "start": "2021-01-04",
+          "end": "2021-12-31",
+          "equity_final": 140334.13,
+          "total_return_pct": 21.12,
+          "cagr_pct": 21.4,
+          "max_drawdown_pct": -5.54,
+          "sharpe": 1.74,
+          "num_trades": 2,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 10.22,
+          "avg_loss_pct": null,
+          "exposure_pct": 92.9
+        },
+        "oos_buy_and_hold_return_pct": 27.88,
+        "oos_buy_and_hold_cagr_pct": 28.25,
+        "grid_top3": [
+          {
+            "pair": "20/50",
+            "is_cagr_pct": 12.39
+          },
+          {
+            "pair": "10/100",
+            "is_cagr_pct": 11.24
+          },
+          {
+            "pair": "30/50",
+            "is_cagr_pct": 10.12
+          }
+        ]
+      },
+      {
+        "is_start": "2019-01-01",
+        "is_end": "2021-12-31",
+        "oos_start": "2022-01-01",
+        "oos_end": "2022-12-31",
+        "chosen": "10/100",
+        "is": {
+          "fast": 10,
+          "slow": 100,
+          "fee": 0.0014,
+          "start": "2019-01-02",
+          "end": "2021-12-31",
+          "equity_final": 174006.85,
+          "total_return_pct": 74.01,
+          "cagr_pct": 20.31,
+          "max_drawdown_pct": -12.44,
+          "sharpe": 1.38,
+          "num_trades": 4,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 16.17,
+          "avg_loss_pct": null,
+          "exposure_pct": 87.2
+        },
+        "oos": {
+          "fast": 10,
+          "slow": 100,
+          "fee": 0.0014,
+          "start": "2022-01-03",
+          "end": "2022-12-30",
+          "equity_final": 111838.59,
+          "total_return_pct": -20.31,
+          "cagr_pct": -20.52,
+          "max_drawdown_pct": -20.43,
+          "sharpe": -2.4,
+          "num_trades": 4,
+          "win_rate_pct": 0.0,
+          "avg_win_pct": null,
+          "avg_loss_pct": 5.5,
+          "exposure_pct": 27.5
+        },
+        "oos_buy_and_hold_return_pct": -18.63,
+        "oos_buy_and_hold_cagr_pct": -18.83,
+        "grid_top3": [
+          {
+            "pair": "10/100",
+            "is_cagr_pct": 20.31
+          },
+          {
+            "pair": "10/200",
+            "is_cagr_pct": 18.42
+          },
+          {
+            "pair": "20/50",
+            "is_cagr_pct": 17.9
+          }
+        ]
+      },
+      {
+        "is_start": "2020-01-01",
+        "is_end": "2022-12-31",
+        "oos_start": "2023-01-01",
+        "oos_end": "2023-12-31",
+        "chosen": "10/100",
+        "is": {
+          "fast": 10,
+          "slow": 100,
+          "fee": 0.0014,
+          "start": "2020-01-02",
+          "end": "2022-12-30",
+          "equity_final": 119184.6,
+          "total_return_pct": 19.18,
+          "cagr_pct": 6.04,
+          "max_drawdown_pct": -20.43,
+          "sharpe": 0.49,
+          "num_trades": 6,
+          "win_rate_pct": 16.67,
+          "avg_win_pct": 48.04,
+          "avg_loss_pct": 4.22,
+          "exposure_pct": 68.3
+        },
+        "oos": {
+          "fast": 10,
+          "slow": 100,
+          "fee": 0.0014,
+          "start": "2023-01-03",
+          "end": "2023-12-29",
+          "equity_final": 127660.83,
+          "total_return_pct": 14.15,
+          "cagr_pct": 14.37,
+          "max_drawdown_pct": -7.54,
+          "sharpe": 1.24,
+          "num_trades": 3,
+          "win_rate_pct": 66.67,
+          "avg_win_pct": 7.18,
+          "avg_loss_pct": 0.62,
+          "exposure_pct": 81.2
+        },
+        "oos_buy_and_hold_return_pct": 25.19,
+        "oos_buy_and_hold_cagr_pct": 25.6,
+        "grid_top3": [
+          {
+            "pair": "10/100",
+            "is_cagr_pct": 6.04
+          },
+          {
+            "pair": "10/50",
+            "is_cagr_pct": 4.77
+          },
+          {
+            "pair": "10/200",
+            "is_cagr_pct": 4.55
+          }
+        ]
+      },
+      {
+        "is_start": "2021-01-01",
+        "is_end": "2023-12-31",
+        "oos_start": "2024-01-01",
+        "oos_end": "2024-12-31",
+        "chosen": "50/150",
+        "is": {
+          "fast": 50,
+          "slow": 150,
+          "fee": 0.0014,
+          "start": "2021-01-04",
+          "end": "2023-12-29",
+          "equity_final": 144378.51,
+          "total_return_pct": 44.38,
+          "cagr_pct": 13.11,
+          "max_drawdown_pct": -12.87,
+          "sharpe": 1.15,
+          "num_trades": 3,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 13.22,
+          "avg_loss_pct": null,
+          "exposure_pct": 72.2
+        },
+        "oos": {
+          "fast": 50,
+          "slow": 150,
+          "fee": 0.0014,
+          "start": "2024-01-02",
+          "end": "2024-12-31",
+          "equity_final": 160045.99,
+          "total_return_pct": 25.37,
+          "cagr_pct": 25.47,
+          "max_drawdown_pct": -8.41,
+          "sharpe": 1.87,
+          "num_trades": 1,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 25.37,
+          "avg_loss_pct": null,
+          "exposure_pct": 100.0
+        },
+        "oos_buy_and_hold_return_pct": 25.37,
+        "oos_buy_and_hold_cagr_pct": 25.47,
+        "grid_top3": [
+          {
+            "pair": "50/150",
+            "is_cagr_pct": 13.11
+          },
+          {
+            "pair": "50/200",
+            "is_cagr_pct": 11.72
+          },
+          {
+            "pair": "30/200",
+            "is_cagr_pct": 10.89
+          }
+        ]
+      },
+      {
+        "is_start": "2022-01-01",
+        "is_end": "2024-12-31",
+        "oos_start": "2025-01-01",
+        "oos_end": "2025-12-31",
+        "chosen": "50/150",
+        "is": {
+          "fast": 50,
+          "slow": 150,
+          "fee": 0.0014,
+          "start": "2022-01-03",
+          "end": "2024-12-31",
+          "equity_final": 140209.27,
+          "total_return_pct": 40.21,
+          "cagr_pct": 11.96,
+          "max_drawdown_pct": -12.87,
+          "sharpe": 1.02,
+          "num_trades": 3,
+          "win_rate_pct": 66.67,
+          "avg_win_pct": 25.6,
+          "avg_loss_pct": 10.99,
+          "exposure_pct": 72.2
+        },
+        "oos": {
+          "fast": 50,
+          "slow": 150,
+          "fee": 0.0014,
+          "start": "2025-01-02",
+          "end": "2025-12-31",
+          "equity_final": 157047.69,
+          "total_return_pct": -1.87,
+          "cagr_pct": -1.88,
+          "max_drawdown_pct": -17.46,
+          "sharpe": 0.0,
+          "num_trades": 2,
+          "win_rate_pct": 50.0,
+          "avg_win_pct": 10.8,
+          "avg_loss_pct": 11.44,
+          "exposure_pct": 77.2
+        },
+        "oos_buy_and_hold_return_pct": 16.73,
+        "oos_buy_and_hold_cagr_pct": 16.84,
+        "grid_top3": [
+          {
+            "pair": "50/150",
+            "is_cagr_pct": 11.96
+          },
+          {
+            "pair": "50/200",
+            "is_cagr_pct": 10.59
+          },
+          {
+            "pair": "30/200",
+            "is_cagr_pct": 9.77
+          }
+        ]
+      },
+      {
+        "is_start": "2023-01-01",
+        "is_end": "2025-12-31",
+        "oos_start": "2026-01-01",
+        "oos_end": "2026-11-27",
+        "chosen": "20/200",
+        "is": {
+          "fast": 20,
+          "slow": 200,
+          "fee": 0.0014,
+          "start": "2023-01-03",
+          "end": "2025-12-31",
+          "equity_final": 171882.02,
+          "total_return_pct": 71.88,
+          "cagr_pct": 19.84,
+          "max_drawdown_pct": -10.04,
+          "sharpe": 1.57,
+          "num_trades": 2,
+          "win_rate_pct": 100.0,
+          "avg_win_pct": 31.95,
+          "avg_loss_pct": null,
+          "exposure_pct": 92.2
+        },
+        "oos": {
+          "fast": 20,
+          "slow": 200,
+          "fee": 0.0014,
+          "start": "2026-01-02",
+          "end": "2026-11-27",
+          "equity_final": 155267.48,
+          "total_return_pct": -1.13,
+          "cagr_pct": -1.26,
+          "max_drawdown_pct": -11.46,
+          "sharpe": 0.03,
+          "num_trades": 2,
+          "win_rate_pct": 50.0,
+          "avg_win_pct": 3.37,
+          "avg_loss_pct": 4.36,
+          "exposure_pct": 96.5
+        },
+        "oos_buy_and_hold_return_pct": 6.74,
+        "oos_buy_and_hold_cagr_pct": 7.51,
+        "grid_top3": [
+          {
+            "pair": "20/200",
+            "is_cagr_pct": 19.84
+          },
+          {
+            "pair": "30/100",
+            "is_cagr_pct": 17.89
+          },
+          {
+            "pair": "10/100",
+            "is_cagr_pct": 17.8
+          }
+        ]
+      }
+    ],
+    "combined_oos": {
+      "start": "2018-01-02",
+      "end": "2026-11-27",
+      "equity_final": 155267.48,
+      "total_return_pct": 55.27,
+      "cagr_pct": 5.07,
+      "max_drawdown_pct": -33.72,
+      "sharpe": 0.4,
+      "num_trades": 19,
+      "win_rate_pct": 57.89,
+      "avg_win_pct": 10.57,
+      "avg_loss_pct": 7.49,
+      "n_windows": 9
+    },
+    "mean_is_cagr_pct": 12.93,
+    "mean_oos_cagr_pct": 6.01,
+    "oos_over_is_ratio": 0.47,
+    "oos_below_half_is": true
+  },
+  "evaluations": {
+    "baseline_full_sample": {
+      "label": "full-sample SMA 10/20 realistic costs",
+      "returncode": 0,
+      "stdout": "Quality score: 76/100 \u2014 Decision: DEPLOY (legacy verdict: Deploy)\nJSON: /workspace/quant/reports/baseline/backtest_eval_2026-11-30_064829.json\nMarkdown: /workspace/quant/reports/baseline/backtest_eval_2026-11-30_064829.md",
+      "stderr": "",
+      "eval": {
+        "total_score": 76,
+        "quality_score": 76,
+        "decision": "DEPLOY",
+        "blocking_reasons": [],
+        "verdict": "Deploy",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 12,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [],
+        "profit_factor": 1.4708776452697438,
+        "profit_factor_status": "FINITE",
+        "expectancy": 0.7655060315584584,
+        "inputs": {
+          "total_trades": 70,
+          "win_rate": 44.285714285714285,
+          "avg_win_pct": 5.399498658992845,
+          "avg_loss_pct": 2.917924005632977,
+          "max_drawdown_pct": 21.88660844897563,
+          "years_tested": 11,
+          "num_parameters": 2,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      },
+      "eval_json": "/workspace/quant/reports/baseline/backtest_eval_2026-11-30_064829.json",
+      "eval_md": "/workspace/quant/reports/baseline/backtest_eval_2026-11-30_064829.md"
+    },
+    "walkforward_oos": {
+      "label": "walk-forward combined OOS",
+      "returncode": 0,
+      "stdout": "Quality score: 65/100 \u2014 Decision: NOT_EVALUABLE (legacy verdict: Refine)\nBlocking reasons: small_sample\nRed flags: 1\n  [HIGH] Only 19 trades \u2014 minimum 30 required for statistical confidence.\nJSON: /workspace/quant/reports/walkforward_oos/backtest_eval_2026-11-30_064829.json\nMarkdown: /workspace/quant/reports/walkforward_oos/backtest_eval_2026-11-30_064829.md",
+      "stderr": "",
+      "eval": {
+        "total_score": 65,
+        "quality_score": 65,
+        "decision": "NOT_EVALUABLE",
+        "blocking_reasons": [
+          "small_sample"
+        ],
+        "verdict": "Refine",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 0,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 9,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 16,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [
+          {
+            "id": "small_sample",
+            "severity": "high",
+            "message": "Only 19 trades \u2014 minimum 30 required for statistical confidence."
+          }
+        ],
+        "profit_factor": 1.9416246533495793,
+        "profit_factor_status": "FINITE",
+        "expectancy": 2.9677791869923316,
+        "inputs": {
+          "total_trades": 19,
+          "win_rate": 57.89473684210527,
+          "avg_win_pct": 10.570120973036,
+          "avg_loss_pct": 7.485440768817715,
+          "max_drawdown_pct": 33.71725386608829,
+          "years_tested": 8,
+          "num_parameters": 2,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      },
+      "eval_json": "/workspace/quant/reports/walkforward_oos/backtest_eval_2026-11-30_064829.json",
+      "eval_md": "/workspace/quant/reports/walkforward_oos/backtest_eval_2026-11-30_064829.md"
+    },
+    "sma_50_200": {
+      "label": "full-sample SMA 50/200 (comparison only)",
+      "returncode": 0,
+      "stdout": "Quality score: 74/100 \u2014 Decision: NOT_EVALUABLE (legacy verdict: Refine)\nBlocking reasons: small_sample\nRed flags: 1\n  [HIGH] Only 7 trades \u2014 minimum 30 required for statistical confidence.\nJSON: /workspace/quant/reports/sma_50_200/backtest_eval_2026-11-30_064829.json\nMarkdown: /workspace/quant/reports/sma_50_200/backtest_eval_2026-11-30_064829.md",
+      "stderr": "",
+      "eval": {
+        "total_score": 74,
+        "quality_score": 74,
+        "decision": "NOT_EVALUABLE",
+        "blocking_reasons": [
+          "small_sample"
+        ],
+        "verdict": "Refine",
+        "dimensions": [
+          {
+            "name": "Sample Size",
+            "score": 0,
+            "max_score": 20
+          },
+          {
+            "name": "Expectancy",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Risk Management",
+            "score": 14,
+            "max_score": 20
+          },
+          {
+            "name": "Robustness",
+            "score": 20,
+            "max_score": 20
+          },
+          {
+            "name": "Execution Realism",
+            "score": 20,
+            "max_score": 20
+          }
+        ],
+        "red_flags": [
+          {
+            "id": "small_sample",
+            "severity": "high",
+            "message": "Only 7 trades \u2014 minimum 30 required for statistical confidence."
+          }
+        ],
+        "profit_factor": 5.402107635134482,
+        "profit_factor_status": "FINITE",
+        "expectancy": 14.725871427149839,
+        "inputs": {
+          "total_trades": 7,
+          "win_rate": 57.14285714285714,
+          "avg_win_pct": 31.624351529360798,
+          "avg_loss_pct": 7.805435375798105,
+          "max_drawdown_pct": 33.71725386608829,
+          "years_tested": 11,
+          "num_parameters": 2,
+          "slippage_tested": true,
+          "max_acceptable_drawdown_pct": 50
+        }
+      },
+      "eval_json": "/workspace/quant/reports/sma_50_200/backtest_eval_2026-11-30_064829.json",
+      "eval_md": "/workspace/quant/reports/sma_50_200/backtest_eval_2026-11-30_064829.md"
+    }
+  },
+  "chart_png": "/workspace/quant/spy_sma_equity_vs_buyhold.png",
+  "disclaimer": "Research / education only. Not investment advice."
+}

@@ -1,0 +1,596 @@
+{
+  "generated": "2026-11-30 07:31 KST (Asia/Seoul)",
+  "rules": {
+    "label": "FREE PROXY — not FMP dividend-growth-pullback-screener",
+    "sources": [
+      "skills/dividend-growth-pullback-screener/SKILL.md",
+      "skills/kanchi-dividend-sop/references/default-thresholds.md",
+      "skills/kanchi-dividend-sop/SKILL.md"
+    ],
+    "universe_asof": "2003-01-02",
+    "universe": [
+      "JNJ",
+      "PG",
+      "KO",
+      "PEP",
+      "MCD",
+      "WMT",
+      "ABT",
+      "MMM",
+      "CL",
+      "EMR",
+      "ITW",
+      "GPC",
+      "ADM",
+      "KMB",
+      "ED",
+      "SYY",
+      "TGT",
+      "BDX",
+      "XOM",
+      "CVX",
+      "MO",
+      "T",
+      "VZ",
+      "GE",
+      "HON",
+      "CAT",
+      "IBM",
+      "LOW",
+      "HD",
+      "DUK",
+      "SO",
+      "NEE",
+      "BA",
+      "UNP"
+    ],
+    "filters": {
+      "rsi": 40.0,
+      "div_cagr_5y": 0.12,
+      "yield_min": 0.015,
+      "name_cap": 0.08,
+      "sector_cap": 0.25,
+      "cut_drop": 0.1
+    },
+    "survivorship_caveat": "Fixed 2003 list; yfinance has no delisted aristocrats (WBA missing).",
+    "price_basis": "split-adjusted only; dividends credited to cash (not auto_adjust total-return prices)."
+  },
+  "runs": [
+    {
+      "metrics": {
+        "name": "B&H SPY (div credited)",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 930645.35,
+        "total_return_pct": 830.65,
+        "cagr_pct": 9.78,
+        "max_drawdown_pct": -50.88,
+        "sharpe": 0.65,
+        "calmar": 0.19,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "Split-adjusted prices; dividends credited to cash. Entry fee 0.14%.",
+        "tag": "bh_SPY",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "60/40 SPY/IEF (div credited)",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 305002.79,
+        "total_return_pct": 205.0,
+        "cagr_pct": 4.78,
+        "max_drawdown_pct": -35.65,
+        "sharpe": 0.49,
+        "calmar": 0.13,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "Monthly rebalance at open; dividends credited; split-adjusted prices.",
+        "tag": "bh_6040",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H VIG (div credited, from inception window)",
+        "start": "2006-05-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 570727.61,
+        "total_return_pct": 470.73,
+        "cagr_pct": 8.84,
+        "max_drawdown_pct": -45.13,
+        "sharpe": 0.64,
+        "calmar": 0.2,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "Split-adjusted prices; dividends credited to cash. Entry fee 0.14%.",
+        "tag": "bh_VIG",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H SCHD (div credited, from inception window)",
+        "start": "2011-10-21",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 1593880.01,
+        "total_return_pct": 1493.88,
+        "cagr_pct": 20.12,
+        "max_drawdown_pct": -22.31,
+        "sharpe": 0.68,
+        "calmar": 0.9,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "Split-adjusted prices; dividends credited to cash. Entry fee 0.14%.",
+        "tag": "bh_SCHD",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H NOBL (div credited, from inception window)",
+        "start": "2013-10-11",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 685745.16,
+        "total_return_pct": 585.75,
+        "cagr_pct": 15.8,
+        "max_drawdown_pct": -29.91,
+        "sharpe": 0.7,
+        "calmar": 0.53,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "Split-adjusted prices; dividends credited to cash. Entry fee 0.14%.",
+        "tag": "bh_NOBL",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DivGrowth proxy lump official",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 100000.0,
+        "total_return_pct": 0.0,
+        "cagr_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "sharpe": null,
+        "calmar": null,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 0.0,
+        "notes": "FREE PROXY (yfinance div + RSI<=40 + 5y div CAGR filter); 8%/25% caps; 40/30/30 tranches; sell on TTM div cut >=10%; residual cash 0%.",
+        "num_parameters": 5,
+        "n_cb_blocks": 0,
+        "mode": "lump",
+        "cagr_min": 0.12,
+        "proxy": true,
+        "universe_n": 34,
+        "tag": "div_lump",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DivGrowth proxy lump IS",
+        "start": "2003-01-02",
+        "end": "2015-12-31",
+        "fee": 0.0014,
+        "equity_final": 100000.0,
+        "total_return_pct": 0.0,
+        "cagr_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "sharpe": null,
+        "calmar": null,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 0.0,
+        "notes": "FREE PROXY (yfinance div + RSI<=40 + 5y div CAGR filter); 8%/25% caps; 40/30/30 tranches; sell on TTM div cut >=10%; residual cash 0%.",
+        "num_parameters": 5,
+        "n_cb_blocks": 0,
+        "mode": "lump",
+        "cagr_min": 0.12,
+        "proxy": true,
+        "universe_n": 34,
+        "tag": "div_lump_is",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DivGrowth proxy lump OOS",
+        "start": "2016-01-04",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 100000.0,
+        "total_return_pct": 0.0,
+        "cagr_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "sharpe": null,
+        "calmar": null,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 0.0,
+        "notes": "FREE PROXY (yfinance div + RSI<=40 + 5y div CAGR filter); 8%/25% caps; 40/30/30 tranches; sell on TTM div cut >=10%; residual cash 0%.",
+        "num_parameters": 5,
+        "n_cb_blocks": 0,
+        "mode": "lump",
+        "cagr_min": 0.12,
+        "proxy": true,
+        "universe_n": 34,
+        "tag": "div_lump_oos",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DivGrowth proxy lump 2x costs",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 100000.0,
+        "total_return_pct": 0.0,
+        "cagr_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "sharpe": null,
+        "calmar": null,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 0.0,
+        "notes": "FREE PROXY (yfinance div + RSI<=40 + 5y div CAGR filter); 8%/25% caps; 40/30/30 tranches; sell on TTM div cut >=10%; residual cash 0%.",
+        "num_parameters": 5,
+        "n_cb_blocks": 0,
+        "mode": "lump",
+        "cagr_min": 0.12,
+        "proxy": true,
+        "universe_n": 34,
+        "tag": "div_lump_stress",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DivGrowth proxy lump relaxed CAGR>0 (labeled variant)",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 100000.0,
+        "total_return_pct": 0.0,
+        "cagr_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "sharpe": null,
+        "calmar": null,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 0.0,
+        "notes": "FREE PROXY (yfinance div + RSI<=40 + 5y div CAGR filter); 8%/25% caps; 40/30/30 tranches; sell on TTM div cut >=10%; residual cash 0%.",
+        "num_parameters": 5,
+        "n_cb_blocks": 0,
+        "mode": "lump",
+        "cagr_min": 0.0,
+        "proxy": true,
+        "universe_n": 34,
+        "tag": "div_lump_relaxed",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DivGrowth proxy DCA official",
+        "start": "2003-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 100000.0,
+        "total_return_pct": 0.0,
+        "cagr_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "sharpe": null,
+        "calmar": null,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "FREE PROXY (yfinance div + RSI<=40 + 5y div CAGR filter); 8%/25% caps; 40/30/30 tranches; sell on TTM div cut >=10%; residual cash 0%. TWR CAGR in cagr_pct; XIRR=1.4963852467082438e+16%.",
+        "num_parameters": 5,
+        "n_cb_blocks": 0,
+        "mode": "dca",
+        "cagr_min": 0.12,
+        "proxy": true,
+        "universe_n": 34,
+        "xirr_pct": 1.4963852467082438e+16,
+        "total_contributed": 287000.0,
+        "terminal_value": 287000.0,
+        "tag": "div_dca",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DivGrowth proxy DCA 2x costs",
+        "start": "2003-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 100000.0,
+        "total_return_pct": 0.0,
+        "cagr_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "sharpe": null,
+        "calmar": null,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "FREE PROXY (yfinance div + RSI<=40 + 5y div CAGR filter); 8%/25% caps; 40/30/30 tranches; sell on TTM div cut >=10%; residual cash 0%. TWR CAGR in cagr_pct; XIRR=1.4963852467082438e+16%.",
+        "num_parameters": 5,
+        "n_cb_blocks": 0,
+        "mode": "dca",
+        "cagr_min": 0.12,
+        "proxy": true,
+        "universe_n": 34,
+        "xirr_pct": 1.4963852467082438e+16,
+        "total_contributed": 287000.0,
+        "terminal_value": 287000.0,
+        "tag": "div_dca_stress",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DCA SPY",
+        "start": "2003-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 1225541.43,
+        "total_return_pct": 1125.54,
+        "cagr_pct": 11.06,
+        "max_drawdown_pct": -55.23,
+        "sharpe": 0.66,
+        "calmar": 0.2,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "DCA $1000/mo into SPY; div credited; FREE ETF comparison. TWR CAGR in cagr_pct; XIRR=12.13%.",
+        "mode": "dca",
+        "proxy": true,
+        "ticker": "SPY",
+        "xirr_pct": 12.13,
+        "total_contributed": 287000.0,
+        "terminal_value": 1521292.01,
+        "tag": "dca_SPY",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DCA VIG",
+        "start": "2006-05-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 734993.49,
+        "total_return_pct": 634.99,
+        "cagr_pct": 10.18,
+        "max_drawdown_pct": -46.98,
+        "sharpe": 0.66,
+        "calmar": 0.22,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "DCA $1000/mo into VIG; div credited; FREE ETF comparison. TWR CAGR in cagr_pct; XIRR=11.95%.",
+        "mode": "dca",
+        "proxy": true,
+        "ticker": "VIG",
+        "xirr_pct": 11.95,
+        "total_contributed": 247000.0,
+        "terminal_value": 981894.33,
+        "tag": "dca_VIG",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DCA SCHD",
+        "start": "2011-10-21",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 4446483.65,
+        "total_return_pct": 4346.48,
+        "cagr_pct": 28.57,
+        "max_drawdown_pct": -33.36,
+        "sharpe": 0.59,
+        "calmar": 0.86,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "DCA $1000/mo into SCHD; div credited; FREE ETF comparison. TWR CAGR in cagr_pct; XIRR=31.02%.",
+        "mode": "dca",
+        "proxy": true,
+        "ticker": "SCHD",
+        "xirr_pct": 31.02,
+        "total_contributed": 182000.0,
+        "terminal_value": 2649760.48,
+        "tag": "dca_SCHD",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "DCA NOBL",
+        "start": "2013-10-11",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 979437.61,
+        "total_return_pct": 879.44,
+        "cagr_pct": 18.98,
+        "max_drawdown_pct": -35.41,
+        "sharpe": 0.66,
+        "calmar": 0.54,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": null,
+        "notes": "DCA $1000/mo into NOBL; div credited; FREE ETF comparison. TWR CAGR in cagr_pct; XIRR=21.85%.",
+        "mode": "dca",
+        "proxy": true,
+        "ticker": "NOBL",
+        "xirr_pct": 21.85,
+        "total_contributed": 158000.0,
+        "terminal_value": 762841.06,
+        "tag": "dca_NOBL",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    }
+  ]
+}

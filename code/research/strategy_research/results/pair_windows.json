@@ -1,0 +1,438 @@
+[
+  {
+    "is_start": "2003-01-02",
+    "is_end": "2005-12-30",
+    "oos_start": "2006-01-03",
+    "oos_end": "2006-12-29",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2004-01-02",
+    "is_end": "2006-12-29",
+    "oos_start": "2007-01-03",
+    "oos_end": "2007-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": {
+        "alpha": -3.2373,
+        "beta": 1.24,
+        "p": 0.0128,
+        "half_life": 24.6053,
+        "mu": -0.0,
+        "sd": 0.9726,
+        "n": 755
+      },
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2005-01-03",
+    "is_end": "2007-12-31",
+    "oos_start": "2008-01-02",
+    "oos_end": "2008-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": {
+        "alpha": 3.2692,
+        "beta": 1.0081,
+        "p": 0.0004,
+        "half_life": 17.2329,
+        "mu": 0.0,
+        "sd": 0.8931,
+        "n": 754
+      },
+      "V/MA": null,
+      "HD/LOW": {
+        "alpha": 3.7235,
+        "beta": 0.9059,
+        "p": 0.0083,
+        "half_life": 25.4397,
+        "mu": 0.0,
+        "sd": 1.138,
+        "n": 754
+      }
+    }
+  },
+  {
+    "is_start": "2006-01-03",
+    "is_end": "2008-12-31",
+    "oos_start": "2009-01-02",
+    "oos_end": "2009-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": {
+        "alpha": 8.588,
+        "beta": 0.8474,
+        "p": 0.0291,
+        "half_life": 24.7473,
+        "mu": 0.0,
+        "sd": 1.5071,
+        "n": 755
+      },
+      "V/MA": {
+        "alpha": 5.0154,
+        "beta": 0.4937,
+        "p": 0.0076,
+        "half_life": 4.243,
+        "mu": -0.0,
+        "sd": 0.6492,
+        "n": 200
+      },
+      "HD/LOW": {
+        "alpha": -2.677,
+        "beta": 1.1836,
+        "p": 0.0,
+        "half_life": 8.8342,
+        "mu": 0.0,
+        "sd": 0.7479,
+        "n": 755
+      }
+    }
+  },
+  {
+    "is_start": "2007-01-03",
+    "is_end": "2009-12-31",
+    "oos_start": "2010-01-04",
+    "oos_end": "2010-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": {
+        "alpha": 0.8357,
+        "beta": 1.0094,
+        "p": 0.0322,
+        "half_life": 23.671,
+        "mu": -0.0,
+        "sd": 1.0224,
+        "n": 756
+      }
+    }
+  },
+  {
+    "is_start": "2008-01-02",
+    "is_end": "2010-12-31",
+    "oos_start": "2011-01-03",
+    "oos_end": "2011-12-30",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": {
+        "alpha": 4.0686,
+        "beta": 0.6035,
+        "p": 0.0494,
+        "half_life": 26.2787,
+        "mu": 0.0,
+        "sd": 1.2282,
+        "n": 704
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2009-01-02",
+    "is_end": "2011-12-30",
+    "oos_start": "2012-01-03",
+    "oos_end": "2012-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2010-01-04",
+    "is_end": "2012-12-31",
+    "oos_start": "2013-01-02",
+    "oos_end": "2013-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2011-01-03",
+    "is_end": "2013-12-31",
+    "oos_start": "2014-01-02",
+    "oos_end": "2014-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2012-01-03",
+    "is_end": "2014-12-31",
+    "oos_start": "2015-01-02",
+    "oos_end": "2015-12-31",
+    "pairs": {
+      "KO/PEP": {
+        "alpha": 12.5865,
+        "beta": 0.2533,
+        "p": 0.0011,
+        "half_life": 16.764,
+        "mu": 0.0,
+        "sd": 0.7284,
+        "n": 754
+      },
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2013-01-02",
+    "is_end": "2015-12-31",
+    "oos_start": "2016-01-04",
+    "oos_end": "2016-12-30",
+    "pairs": {
+      "KO/PEP": {
+        "alpha": 14.7532,
+        "beta": 0.2125,
+        "p": 0.002,
+        "half_life": 16.1647,
+        "mu": -0.0,
+        "sd": 0.7087,
+        "n": 756
+      },
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2014-01-02",
+    "is_end": "2016-12-30",
+    "oos_start": "2017-01-03",
+    "oos_end": "2017-12-29",
+    "pairs": {
+      "KO/PEP": {
+        "alpha": 11.9718,
+        "beta": 0.2567,
+        "p": 0.0401,
+        "half_life": 30.09,
+        "mu": 0.0,
+        "sd": 0.9127,
+        "n": 756
+      },
+      "XOM/CVX": {
+        "alpha": 21.4354,
+        "beta": 0.5156,
+        "p": 0.0125,
+        "half_life": 20.204,
+        "mu": -0.0,
+        "sd": 1.4542,
+        "n": 756
+      },
+      "V/MA": {
+        "alpha": -20.7601,
+        "beta": 1.0084,
+        "p": 0.0354,
+        "half_life": 26.5542,
+        "mu": 0.0,
+        "sd": 2.9331,
+        "n": 756
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2015-01-02",
+    "is_end": "2017-12-29",
+    "oos_start": "2018-01-02",
+    "oos_end": "2018-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2016-01-04",
+    "is_end": "2018-12-31",
+    "oos_start": "2019-01-02",
+    "oos_end": "2019-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": {
+        "alpha": 22.1157,
+        "beta": 0.5647,
+        "p": 0.0075,
+        "half_life": 17.3029,
+        "mu": 0.0,
+        "sd": 2.1469,
+        "n": 754
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2017-01-03",
+    "is_end": "2019-12-31",
+    "oos_start": "2020-01-02",
+    "oos_end": "2020-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": {
+        "alpha": 45.9052,
+        "beta": 0.1015,
+        "p": 0.0233,
+        "half_life": 28.1326,
+        "mu": 0.0,
+        "sd": 2.5009,
+        "n": 754
+      },
+      "V/MA": {
+        "alpha": 26.6319,
+        "beta": 0.5364,
+        "p": 0.0001,
+        "half_life": 10.0576,
+        "mu": -0.0,
+        "sd": 2.0499,
+        "n": 754
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2018-01-02",
+    "is_end": "2020-12-31",
+    "oos_start": "2021-01-04",
+    "oos_end": "2021-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": {
+        "alpha": -26.1158,
+        "beta": 0.93,
+        "p": 0.034,
+        "half_life": 21.5452,
+        "mu": 0.0,
+        "sd": 3.753,
+        "n": 756
+      },
+      "V/MA": {
+        "alpha": 30.8126,
+        "beta": 0.5169,
+        "p": 0.0004,
+        "half_life": 9.2759,
+        "mu": 0.0,
+        "sd": 3.0121,
+        "n": 756
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2019-01-02",
+    "is_end": "2021-12-31",
+    "oos_start": "2022-01-03",
+    "oos_end": "2022-12-30",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": {
+        "alpha": 26.5065,
+        "beta": 0.5356,
+        "p": 0.0187,
+        "half_life": 19.2936,
+        "mu": 0.0,
+        "sd": 5.2839,
+        "n": 757
+      },
+      "HD/LOW": {
+        "alpha": 57.5912,
+        "beta": 1.2679,
+        "p": 0.0326,
+        "half_life": 26.1822,
+        "mu": -0.0,
+        "sd": 9.9511,
+        "n": 757
+      }
+    }
+  },
+  {
+    "is_start": "2020-01-02",
+    "is_end": "2022-12-30",
+    "oos_start": "2023-01-03",
+    "oos_end": "2023-12-29",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": {
+        "alpha": 31.1149,
+        "beta": 0.5169,
+        "p": 0.0201,
+        "half_life": 20.3007,
+        "mu": -0.0,
+        "sd": 5.9689,
+        "n": 756
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2021-01-04",
+    "is_end": "2023-12-29",
+    "oos_start": "2024-01-02",
+    "oos_end": "2024-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": {
+        "alpha": 18.1763,
+        "beta": 0.5559,
+        "p": 0.0118,
+        "half_life": 22.0004,
+        "mu": 0.0,
+        "sd": 6.0347,
+        "n": 753
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2022-01-03",
+    "is_end": "2024-12-31",
+    "oos_start": "2025-01-02",
+    "oos_end": "2025-12-31",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": {
+        "alpha": 22.9104,
+        "beta": 0.5394,
+        "p": 0.007,
+        "half_life": 18.769,
+        "mu": 0.0,
+        "sd": 5.797,
+        "n": 753
+      },
+      "HD/LOW": null
+    }
+  },
+  {
+    "is_start": "2023-01-03",
+    "is_end": "2025-12-31",
+    "oos_start": "2026-01-02",
+    "oos_end": "2026-11-27",
+    "pairs": {
+      "KO/PEP": null,
+      "XOM/CVX": null,
+      "V/MA": null,
+      "HD/LOW": null
+    }
+  }
+]

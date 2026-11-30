@@ -1,0 +1,11 @@
+{
+  "comment": "Example only. Copy to holdings.local.json (gitignored) and replace with your own weights. Do not commit live holdings.",
+  "fetched_at": "example",
+  "items": [
+    {"symbol": "AAPL", "name": "Apple", "weight": 0.20, "last_price": 0, "pl_rate": 0},
+    {"symbol": "MSFT", "name": "Microsoft", "weight": 0.20, "last_price": 0, "pl_rate": 0},
+    {"symbol": "NVDA", "name": "NVIDIA", "weight": 0.15, "last_price": 0, "pl_rate": 0},
+    {"symbol": "JNJ", "name": "Johnson & Johnson", "weight": 0.15, "last_price": 0, "pl_rate": 0},
+    {"symbol": "VOO", "name": "Vanguard S&P 500 ETF", "weight": 0.30, "last_price": 0, "pl_rate": 0}
+  ]
+}

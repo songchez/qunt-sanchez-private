@@ -1,0 +1,298 @@
+{
+  "generated": "2026-11-30 07:31 KST (Asia/Seoul)",
+  "rules": {
+    "sources": [
+      "skills/vcp-screener/references/vcp_methodology.md",
+      "skills/breakout-trade-planner/SKILL.md",
+      "skills/breakout-trade-planner/references/minervini_entry_rules.md"
+    ],
+    "universe_asof": "2005-01-03",
+    "universe": [
+      "AAPL",
+      "MSFT",
+      "INTC",
+      "CSCO",
+      "IBM",
+      "ORCL",
+      "QCOM",
+      "TXN",
+      "ADBE",
+      "AMZN",
+      "JPM",
+      "BAC",
+      "C",
+      "WFC",
+      "AXP",
+      "GS",
+      "MS",
+      "JNJ",
+      "PFE",
+      "MRK",
+      "ABT",
+      "AMGN",
+      "UNH",
+      "LLY",
+      "BMY",
+      "KO",
+      "PEP",
+      "PG",
+      "WMT",
+      "HD",
+      "MCD",
+      "NKE",
+      "SBUX",
+      "TGT",
+      "COST",
+      "DIS",
+      "LOW",
+      "XOM",
+      "CVX",
+      "COP",
+      "SLB",
+      "CAT",
+      "GE",
+      "MMM",
+      "HON",
+      "UPS",
+      "BA",
+      "UNP",
+      "T",
+      "VZ",
+      "NEE",
+      "DUK",
+      "SO",
+      "CL",
+      "EMR",
+      "ITW",
+      "BDX",
+      "GPC",
+      "ADM",
+      "MO",
+      "KMB",
+      "SYY",
+      "ED",
+      "F",
+      "GOOG"
+    ],
+    "survivorship_caveat": "yfinance has no delisted members of the 2005 list; bias reduced but not gone.",
+    "rs_proxy": "252d return percentile within this list >= 70"
+  },
+  "runs": [
+    {
+      "metrics": {
+        "name": "B&H SPY",
+        "start": "2007-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 732881.29,
+        "total_return_pct": 632.88,
+        "cagr_pct": 10.53,
+        "max_drawdown_pct": -55.19,
+        "sharpe": 0.61,
+        "calmar": 0.19,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long SPY from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_SPY",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H QQQ",
+        "start": "2007-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 1748059.99,
+        "total_return_pct": 1648.06,
+        "cagr_pct": 15.46,
+        "max_drawdown_pct": -53.4,
+        "sharpe": 0.76,
+        "calmar": 0.29,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long QQQ from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_QQQ",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "60/40 SPY/IEF monthly",
+        "start": "2007-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 455250.27,
+        "total_return_pct": 355.25,
+        "cagr_pct": 7.91,
+        "max_drawdown_pct": -32.55,
+        "sharpe": 0.75,
+        "calmar": 0.24,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 60.0,
+        "notes": "60% SPY / 40% IEF, rebalance first session of each month at open, 239 rebalances.",
+        "rebalances": 239,
+        "tag": "bh_6040",
+        "skill_score": {
+          "decision": "NOT_EVALUABLE",
+          "reason": "no_trades"
+        }
+      },
+      "evaluate": {
+        "decision": "NOT_EVALUABLE",
+        "reason": "no_trades"
+      }
+    },
+    {
+      "metrics": {
+        "name": "VCP+planner official",
+        "start": "2007-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 99021.68,
+        "total_return_pct": -0.98,
+        "cagr_pct": -0.05,
+        "max_drawdown_pct": -1.97,
+        "sharpe": -0.15,
+        "calmar": -0.03,
+        "num_trades": 5,
+        "win_rate_pct": 20.0,
+        "avg_win_pct": 14.12,
+        "avg_loss_pct": 5.89,
+        "exposure_pct": 0.18,
+        "notes": "Fixed 2005-01-03 universe; RS=in-universe 252d percentile; residual cash 0%.",
+        "num_parameters": 8,
+        "n_cb_blocks": 0,
+        "n_signals": 7,
+        "universe_n": 65,
+        "universe_asof": "2005-01-03",
+        "tag": "vcp",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    },
+    {
+      "metrics": {
+        "name": "VCP+planner IS",
+        "start": "2007-01-03",
+        "end": "2015-12-31",
+        "fee": 0.0014,
+        "equity_final": 101003.78,
+        "total_return_pct": 1.0,
+        "cagr_pct": 0.11,
+        "max_drawdown_pct": -0.69,
+        "sharpe": 0.45,
+        "calmar": 0.16,
+        "num_trades": 1,
+        "win_rate_pct": 100.0,
+        "avg_win_pct": 14.12,
+        "avg_loss_pct": null,
+        "exposure_pct": 0.23,
+        "notes": "Fixed 2005-01-03 universe; RS=in-universe 252d percentile; residual cash 0%.",
+        "num_parameters": 8,
+        "n_cb_blocks": 0,
+        "n_signals": 3,
+        "universe_n": 65,
+        "universe_asof": "2005-01-03",
+        "tag": "vcp_is",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    },
+    {
+      "metrics": {
+        "name": "VCP+planner OOS",
+        "start": "2016-01-04",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 98037.6,
+        "total_return_pct": -1.96,
+        "cagr_pct": -0.18,
+        "max_drawdown_pct": -1.97,
+        "sharpe": -0.5,
+        "calmar": -0.09,
+        "num_trades": 4,
+        "win_rate_pct": 0.0,
+        "avg_win_pct": null,
+        "avg_loss_pct": 5.89,
+        "exposure_pct": 0.14,
+        "notes": "Fixed 2005-01-03 universe; RS=in-universe 252d percentile; residual cash 0%.",
+        "num_parameters": 8,
+        "n_cb_blocks": 0,
+        "n_signals": 4,
+        "universe_n": 65,
+        "universe_asof": "2005-01-03",
+        "tag": "vcp_oos",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    },
+    {
+      "metrics": {
+        "name": "VCP+planner 2x costs",
+        "start": "2007-01-03",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 98905.62,
+        "total_return_pct": -1.09,
+        "cagr_pct": -0.06,
+        "max_drawdown_pct": -2.06,
+        "sharpe": -0.17,
+        "calmar": -0.03,
+        "num_trades": 5,
+        "win_rate_pct": 20.0,
+        "avg_win_pct": 13.8,
+        "avg_loss_pct": 6.15,
+        "exposure_pct": 0.18,
+        "notes": "Fixed 2005-01-03 universe; RS=in-universe 252d percentile; residual cash 0%.",
+        "num_parameters": 8,
+        "n_cb_blocks": 0,
+        "n_signals": 7,
+        "universe_n": 65,
+        "universe_asof": "2005-01-03",
+        "tag": "vcp_stress",
+        "skill_score": {
+          "error": "years_tested must be an integer"
+        }
+      },
+      "evaluate": {
+        "error": "years_tested must be an integer"
+      }
+    }
+  ]
+}

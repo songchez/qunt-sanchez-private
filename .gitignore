@@ -1,0 +1,35 @@
+# Secrets and credentials
+.secrets/
+secrets/
+*.env
+!.env.example
+toss.env
+*.pem
+*.key
+credentials.json
+
+# Live account / holdings / order plans (never commit)
+holdings_snapshot.json
+holdings_raw.json
+holdings.local.json
+account_state.json
+orders_*.json
+!orders.example.json
+*_dryrun_log.json
+*_live_log.json
+current_exit_flags.csv
+
+# Local environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw price caches (regenerate with data_fetch.py)
+*.pkl
+data/*.pkl
+**/data/*.pkl

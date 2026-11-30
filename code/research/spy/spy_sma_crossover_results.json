@@ -1,0 +1,73 @@
+{
+  "ran_at_kst": "2026-11-29 23:25 KST (Asia/Seoul)",
+  "ticker": "SPY",
+  "strategy": "SMA 50/200 long-only crossover (cash when death cross)",
+  "start_requested": "2015-01-01",
+  "first_bar": "2015-01-02",
+  "last_bar": "2026-11-27",
+  "bars": 2994,
+  "years": 11.901,
+  "cash": 100000.0,
+  "commission_per_side": 0.001,
+  "data_source": "yfinance (Yahoo Finance, auto_adjust=True)",
+  "notes": "Long-only: buy on 50-day SMA crossing above 200-day SMA; exit to cash on the opposite cross. Not investment advice. Costs are a simple 0.10% commission; no slippage model. cagr_calendar_pct is (final/start_cash)^(365.25/days)-1 so both engines are comparable. vectorbt engine CAGR/Sharpe use year_freq=252 trading days. backtesting.py Max. Drawdown and vectorbt max_drawdown are negative percentages.",
+  "backtesting_py": {
+    "engine": "backtesting.py",
+    "version": "0.6.6",
+    "strategy": {
+      "cagr_calendar_pct": 8.016475672992772,
+      "cagr_engine_pct": 8.016475672992772,
+      "ann_return_engine_pct": 8.033626523992666,
+      "max_drawdown_pct": -33.674138973209345,
+      "sharpe": 0.5096147842888029,
+      "total_return_pct": 150.36820467022704,
+      "num_trades": 6,
+      "win_rate_pct": 66.66666666666666,
+      "exposure_pct": 76.65330661322646,
+      "equity_final": 250368.20467022705,
+      "first_trade": "2015-12-09",
+      "last_trade_exit": "2026-11-25"
+    },
+    "buy_and_hold": {
+      "cagr_calendar_pct": 13.045377579642814,
+      "cagr_engine_pct": 13.045377579642814,
+      "ann_return_engine_pct": 13.07392035211885,
+      "max_drawdown_pct": -33.715899468854374,
+      "sharpe": 0.6517390896368682,
+      "total_return_pct": 330.3134971919098,
+      "num_trades": 1,
+      "win_rate_pct": 100.0,
+      "exposure_pct": 99.93319973279893,
+      "equity_final": 430313.49719190976,
+      "first_trade": "2015-01-05",
+      "last_trade_exit": "2026-11-25"
+    },
+    "engine_builtin_buy_hold_return_pct": 328.59333810194863
+  },
+  "vectorbt": {
+    "engine": "vectorbt",
+    "version": "1.2.2",
+    "strategy": {
+      "cagr_calendar_pct": 8.178020663517405,
+      "cagr_engine_pct": 8.19268356293672,
+      "max_drawdown_pct": -33.7172719764255,
+      "sharpe": 0.6145493354547689,
+      "total_return_pct": 154.86109103302044,
+      "num_trades": 6,
+      "equity_final": 254861.09103302044,
+      "first_trade": "2015-12-09",
+      "last_trade_exit": "2026-11-27"
+    },
+    "buy_and_hold": {
+      "cagr_calendar_pct": 13.03509099263227,
+      "cagr_engine_pct": 13.058973474967207,
+      "max_drawdown_pct": -33.71727197642552,
+      "sharpe": 0.7849308908727731,
+      "total_return_pct": 329.8477100613634,
+      "num_trades": 1,
+      "equity_final": 429847.7100613634,
+      "first_trade": "2015-01-02",
+      "last_trade_exit": "2026-11-27"
+    }
+  }
+}

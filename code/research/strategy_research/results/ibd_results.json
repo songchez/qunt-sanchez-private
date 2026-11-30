@@ -1,0 +1,893 @@
+{
+  "generated": "2026-11-30 07:24 KST (Asia/Seoul)",
+  "rules": {
+    "sources": [
+      "skills/ibd-distribution-day-monitor/references/ibd_distribution_methodology.md",
+      "skills/ibd-distribution-day-monitor/references/tqqq_exposure_policy.md"
+    ],
+    "assumptions": [
+      "base_trailing_stop_pct=12%",
+      "cash sleeve=BIL after 2007-05-30 else 0% cash",
+      "SEVERE MA filter = close below both 21EMA and 50SMA (flag name)",
+      "fills at next open",
+      "circuit breaker MTM proxy; blocks exposure increases only"
+    ],
+    "fee_realistic": 0.0014,
+    "fee_stress": 0.0028
+  },
+  "runs": [
+    {
+      "metrics": {
+        "name": "B&H SPY",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 1259626.78,
+        "total_return_pct": 1159.63,
+        "cagr_pct": 11.18,
+        "max_drawdown_pct": -55.19,
+        "sharpe": 0.66,
+        "calmar": 0.2,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long SPY from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_SPY",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H QQQ",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 3124137.05,
+        "total_return_pct": 3024.14,
+        "cagr_pct": 15.49,
+        "max_drawdown_pct": -53.4,
+        "sharpe": 0.77,
+        "calmar": 0.29,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long QQQ from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_QQQ",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H IWM",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 973803.22,
+        "total_return_pct": 873.8,
+        "cagr_pct": 9.99,
+        "max_drawdown_pct": -58.64,
+        "sharpe": 0.52,
+        "calmar": 0.17,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long IWM from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_IWM",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "60/40 SPY/IEF monthly",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 673221.16,
+        "total_return_pct": 573.22,
+        "cagr_pct": 8.31,
+        "max_drawdown_pct": -32.55,
+        "sharpe": 0.81,
+        "calmar": 0.26,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 60.0,
+        "notes": "60% SPY / 40% IEF, rebalance first session of each month at open, 287 rebalances.",
+        "rebalances": 287,
+        "tag": "bh_6040",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD QQQ",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 539453.39,
+        "total_return_pct": 439.45,
+        "cagr_pct": 7.31,
+        "max_drawdown_pct": -21.22,
+        "sharpe": 0.68,
+        "calmar": 0.34,
+        "num_trades": 132,
+        "win_rate_pct": 56.06,
+        "avg_win_pct": 9.6,
+        "avg_loss_pct": 3.97,
+        "exposure_pct": 50.05,
+        "notes": "base_trail=12% (assumption); CB=on; stops=66; cb_blocks=14",
+        "n_increases": 66,
+        "n_decreases": 1365,
+        "n_trail_stops": 66,
+        "n_cb_blocks": 14,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 1497,
+        "tag": "ibd_QQQ",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD QQQ IS",
+        "start": "2003-01-02",
+        "end": "2015-12-31",
+        "fee": 0.0014,
+        "equity_final": 186341.74,
+        "total_return_pct": 86.34,
+        "cagr_pct": 4.91,
+        "max_drawdown_pct": -17.94,
+        "sharpe": 0.47,
+        "calmar": 0.27,
+        "num_trades": 75,
+        "win_rate_pct": 54.05,
+        "avg_win_pct": 7.71,
+        "avg_loss_pct": 3.36,
+        "exposure_pct": 49.32,
+        "notes": "base_trail=12% (assumption); CB=on; stops=37; cb_blocks=7",
+        "n_increases": 38,
+        "n_decreases": 767,
+        "n_trail_stops": 37,
+        "n_cb_blocks": 7,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 842,
+        "tag": "ibd_QQQ_is",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD QQQ OOS",
+        "start": "2016-01-04",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 290773.6,
+        "total_return_pct": 190.77,
+        "cagr_pct": 10.29,
+        "max_drawdown_pct": -21.22,
+        "sharpe": 0.93,
+        "calmar": 0.48,
+        "num_trades": 58,
+        "win_rate_pct": 58.62,
+        "avg_win_pct": 11.81,
+        "avg_loss_pct": 4.72,
+        "exposure_pct": 50.95,
+        "notes": "base_trail=12% (assumption); CB=on; stops=29; cb_blocks=7",
+        "n_increases": 29,
+        "n_decreases": 598,
+        "n_trail_stops": 29,
+        "n_cb_blocks": 7,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 656,
+        "tag": "ibd_QQQ_oos",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD QQQ 2x costs",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 440134.09,
+        "total_return_pct": 340.13,
+        "cagr_pct": 6.4,
+        "max_drawdown_pct": -22.98,
+        "sharpe": 0.6,
+        "calmar": 0.28,
+        "num_trades": 132,
+        "win_rate_pct": 56.06,
+        "avg_win_pct": 9.6,
+        "avg_loss_pct": 3.97,
+        "exposure_pct": 50.04,
+        "notes": "base_trail=12% (assumption); CB=on; stops=66; cb_blocks=16",
+        "n_increases": 66,
+        "n_decreases": 1386,
+        "n_trail_stops": 66,
+        "n_cb_blocks": 16,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 1518,
+        "tag": "ibd_QQQ_stress",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD SPY",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 225403.03,
+        "total_return_pct": 125.4,
+        "cagr_pct": 3.46,
+        "max_drawdown_pct": -23.04,
+        "sharpe": 0.41,
+        "calmar": 0.15,
+        "num_trades": 102,
+        "win_rate_pct": 47.06,
+        "avg_win_pct": 10.22,
+        "avg_loss_pct": 3.56,
+        "exposure_pct": 50.65,
+        "notes": "base_trail=12% (assumption); CB=on; stops=51; cb_blocks=5",
+        "n_increases": 51,
+        "n_decreases": 1684,
+        "n_trail_stops": 51,
+        "n_cb_blocks": 5,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 1786,
+        "tag": "ibd_SPY",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD SPY IS",
+        "start": "2003-01-02",
+        "end": "2015-12-31",
+        "fee": 0.0014,
+        "equity_final": 122820.9,
+        "total_return_pct": 22.82,
+        "cagr_pct": 1.59,
+        "max_drawdown_pct": -23.04,
+        "sharpe": 0.2,
+        "calmar": 0.07,
+        "num_trades": 59,
+        "win_rate_pct": 41.38,
+        "avg_win_pct": 9.76,
+        "avg_loss_pct": 3.47,
+        "exposure_pct": 48.99,
+        "notes": "base_trail=12% (assumption); CB=on; stops=29; cb_blocks=4",
+        "n_increases": 30,
+        "n_decreases": 961,
+        "n_trail_stops": 29,
+        "n_cb_blocks": 4,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 1020,
+        "tag": "ibd_SPY_is",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD SPY OOS",
+        "start": "2016-01-04",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 182163.72,
+        "total_return_pct": 82.16,
+        "cagr_pct": 5.66,
+        "max_drawdown_pct": -16.08,
+        "sharpe": 0.69,
+        "calmar": 0.35,
+        "num_trades": 44,
+        "win_rate_pct": 54.55,
+        "avg_win_pct": 10.67,
+        "avg_loss_pct": 3.67,
+        "exposure_pct": 52.73,
+        "notes": "base_trail=12% (assumption); CB=on; stops=22; cb_blocks=1",
+        "n_increases": 22,
+        "n_decreases": 725,
+        "n_trail_stops": 22,
+        "n_cb_blocks": 1,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 769,
+        "tag": "ibd_SPY_oos",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD SPY 2x costs",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 182738.86,
+        "total_return_pct": 82.74,
+        "cagr_pct": 2.55,
+        "max_drawdown_pct": -24.26,
+        "sharpe": 0.32,
+        "calmar": 0.11,
+        "num_trades": 102,
+        "win_rate_pct": 47.06,
+        "avg_win_pct": 10.22,
+        "avg_loss_pct": 3.56,
+        "exposure_pct": 50.66,
+        "notes": "base_trail=12% (assumption); CB=on; stops=51; cb_blocks=5",
+        "n_increases": 51,
+        "n_decreases": 1711,
+        "n_trail_stops": 51,
+        "n_cb_blocks": 5,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 1813,
+        "tag": "ibd_SPY_stress",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD IWM",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 229217.24,
+        "total_return_pct": 129.22,
+        "cagr_pct": 3.53,
+        "max_drawdown_pct": -41.97,
+        "sharpe": 0.34,
+        "calmar": 0.08,
+        "num_trades": 144,
+        "win_rate_pct": 55.56,
+        "avg_win_pct": 6.96,
+        "avg_loss_pct": 4.49,
+        "exposure_pct": 44.59,
+        "notes": "base_trail=12% (assumption); CB=on; stops=72; cb_blocks=12",
+        "n_increases": 72,
+        "n_decreases": 1230,
+        "n_trail_stops": 72,
+        "n_cb_blocks": 12,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 1374,
+        "tag": "ibd_IWM",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD IWM IS",
+        "start": "2003-01-02",
+        "end": "2015-12-31",
+        "fee": 0.0014,
+        "equity_final": 143704.09,
+        "total_return_pct": 43.7,
+        "cagr_pct": 2.83,
+        "max_drawdown_pct": -41.97,
+        "sharpe": 0.27,
+        "calmar": 0.07,
+        "num_trades": 80,
+        "win_rate_pct": 50.0,
+        "avg_win_pct": 8.39,
+        "avg_loss_pct": 4.69,
+        "exposure_pct": 45.08,
+        "notes": "base_trail=12% (assumption); CB=on; stops=40; cb_blocks=9",
+        "n_increases": 40,
+        "n_decreases": 697,
+        "n_trail_stops": 40,
+        "n_cb_blocks": 9,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 777,
+        "tag": "ibd_IWM_is",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD IWM OOS",
+        "start": "2016-01-04",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 154605.46,
+        "total_return_pct": 54.61,
+        "cagr_pct": 4.08,
+        "max_drawdown_pct": -22.4,
+        "sharpe": 0.4,
+        "calmar": 0.18,
+        "num_trades": 66,
+        "win_rate_pct": 60.61,
+        "avg_win_pct": 5.54,
+        "avg_loss_pct": 4.29,
+        "exposure_pct": 44.1,
+        "notes": "base_trail=12% (assumption); CB=on; stops=33; cb_blocks=3",
+        "n_increases": 33,
+        "n_decreases": 534,
+        "n_trail_stops": 33,
+        "n_cb_blocks": 3,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 600,
+        "tag": "ibd_IWM_oos",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD IWM 2x costs",
+        "start": "2003-01-02",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 188707.1,
+        "total_return_pct": 88.71,
+        "cagr_pct": 2.69,
+        "max_drawdown_pct": -43.37,
+        "sharpe": 0.27,
+        "calmar": 0.06,
+        "num_trades": 144,
+        "win_rate_pct": 55.56,
+        "avg_win_pct": 6.96,
+        "avg_loss_pct": 4.49,
+        "exposure_pct": 44.59,
+        "notes": "base_trail=12% (assumption); CB=on; stops=72; cb_blocks=12",
+        "n_increases": 72,
+        "n_decreases": 1239,
+        "n_trail_stops": 72,
+        "n_cb_blocks": 12,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 1383,
+        "tag": "ibd_IWM_stress",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "B&H TQQQ",
+        "start": "2010-04-15",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 16021286.5,
+        "total_return_pct": 15921.29,
+        "cagr_pct": 35.73,
+        "max_drawdown_pct": -81.66,
+        "sharpe": 0.81,
+        "calmar": 0.44,
+        "num_trades": 0,
+        "win_rate_pct": null,
+        "avg_win_pct": null,
+        "avg_loss_pct": null,
+        "exposure_pct": 100.0,
+        "notes": "Long TQQQ from first open, entry fee 0.14% included, no terminal exit fee.",
+        "tag": "bh_TQQQ",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD TQQQ (3x leverage policy)",
+        "start": "2010-04-15",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 2708996.62,
+        "total_return_pct": 2609.0,
+        "cagr_pct": 21.96,
+        "max_drawdown_pct": -49.82,
+        "sharpe": 0.77,
+        "calmar": 0.44,
+        "num_trades": 330,
+        "win_rate_pct": 49.7,
+        "avg_win_pct": 11.95,
+        "avg_loss_pct": 6.11,
+        "exposure_pct": 52.24,
+        "notes": "base_trail=12% (assumption); CB=on; stops=165; cb_blocks=219",
+        "n_increases": 165,
+        "n_decreases": 455,
+        "n_trail_stops": 165,
+        "n_cb_blocks": 219,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 785,
+        "tag": "ibd_TQQQ",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD TQQQ (3x) 2x costs",
+        "start": "2010-04-15",
+        "end": "2026-11-27",
+        "fee": 0.0028,
+        "equity_final": 1853357.16,
+        "total_return_pct": 1753.36,
+        "cagr_pct": 19.21,
+        "max_drawdown_pct": -50.98,
+        "sharpe": 0.7,
+        "calmar": 0.38,
+        "num_trades": 330,
+        "win_rate_pct": 49.7,
+        "avg_win_pct": 11.79,
+        "avg_loss_pct": 6.11,
+        "exposure_pct": 51.96,
+        "notes": "base_trail=12% (assumption); CB=on; stops=165; cb_blocks=233",
+        "n_increases": 165,
+        "n_decreases": 453,
+        "n_trail_stops": 165,
+        "n_cb_blocks": 233,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 783,
+        "tag": "ibd_TQQQ_stress",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    },
+    {
+      "metrics": {
+        "name": "IBD-DD TQQQ (3x) OOS",
+        "start": "2016-01-04",
+        "end": "2026-11-27",
+        "fee": 0.0014,
+        "equity_final": 767887.8,
+        "total_return_pct": 667.89,
+        "cagr_pct": 20.57,
+        "max_drawdown_pct": -49.82,
+        "sharpe": 0.72,
+        "calmar": 0.41,
+        "num_trades": 230,
+        "win_rate_pct": 52.17,
+        "avg_win_pct": 10.69,
+        "avg_loss_pct": 6.23,
+        "exposure_pct": 52.71,
+        "notes": "base_trail=12% (assumption); CB=on; stops=115; cb_blocks=166",
+        "n_increases": 115,
+        "n_decreases": 303,
+        "n_trail_stops": 115,
+        "n_cb_blocks": 166,
+        "num_parameters": 4,
+        "base_trailing_stop_pct": 12.0,
+        "policy_actions": 533,
+        "tag": "ibd_TQQQ_oos",
+        "skill_score": {
+          "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+        }
+      },
+      "evaluate": {
+        "error": "evaluate() got an unexpected keyword argument 'sharpe'"
+      }
+    }
+  ],
+  "robustness_grid_qqq": [
+    {
+      "name": "grid QQQ dec=0.15% exp=20",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 563273.5,
+      "total_return_pct": 463.27,
+      "cagr_pct": 7.5,
+      "max_drawdown_pct": -21.66,
+      "sharpe": 0.67,
+      "calmar": 0.35,
+      "num_trades": 144,
+      "win_rate_pct": 54.17,
+      "avg_win_pct": 10.01,
+      "avg_loss_pct": 4.17,
+      "exposure_pct": 52.67,
+      "notes": "base_trail=12% (assumption); CB=on; stops=72; cb_blocks=13",
+      "n_increases": 72,
+      "n_decreases": 1481,
+      "n_trail_stops": 72,
+      "n_cb_blocks": 13,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1625
+    },
+    {
+      "name": "grid QQQ dec=0.15% exp=25",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 513909.5,
+      "total_return_pct": 413.91,
+      "cagr_pct": 7.09,
+      "max_drawdown_pct": -22.55,
+      "sharpe": 0.67,
+      "calmar": 0.31,
+      "num_trades": 130,
+      "win_rate_pct": 55.38,
+      "avg_win_pct": 9.76,
+      "avg_loss_pct": 3.91,
+      "exposure_pct": 48.21,
+      "notes": "base_trail=12% (assumption); CB=on; stops=65; cb_blocks=14",
+      "n_increases": 65,
+      "n_decreases": 1404,
+      "n_trail_stops": 65,
+      "n_cb_blocks": 14,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1534
+    },
+    {
+      "name": "grid QQQ dec=0.15% exp=30",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 421114.02,
+      "total_return_pct": 321.11,
+      "cagr_pct": 6.2,
+      "max_drawdown_pct": -19.28,
+      "sharpe": 0.62,
+      "calmar": 0.32,
+      "num_trades": 118,
+      "win_rate_pct": 55.93,
+      "avg_win_pct": 9.41,
+      "avg_loss_pct": 3.63,
+      "exposure_pct": 43.88,
+      "notes": "base_trail=12% (assumption); CB=on; stops=59; cb_blocks=10",
+      "n_increases": 59,
+      "n_decreases": 1316,
+      "n_trail_stops": 59,
+      "n_cb_blocks": 10,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1434
+    },
+    {
+      "name": "grid QQQ dec=0.20% exp=20",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 639695.89,
+      "total_return_pct": 539.7,
+      "cagr_pct": 8.07,
+      "max_drawdown_pct": -20.32,
+      "sharpe": 0.71,
+      "calmar": 0.4,
+      "num_trades": 144,
+      "win_rate_pct": 55.56,
+      "avg_win_pct": 9.88,
+      "avg_loss_pct": 4.05,
+      "exposure_pct": 54.66,
+      "notes": "base_trail=12% (assumption); CB=on; stops=72; cb_blocks=13",
+      "n_increases": 72,
+      "n_decreases": 1435,
+      "n_trail_stops": 72,
+      "n_cb_blocks": 13,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1579
+    },
+    {
+      "name": "grid QQQ dec=0.20% exp=25",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 539453.39,
+      "total_return_pct": 439.45,
+      "cagr_pct": 7.31,
+      "max_drawdown_pct": -21.22,
+      "sharpe": 0.68,
+      "calmar": 0.34,
+      "num_trades": 132,
+      "win_rate_pct": 56.06,
+      "avg_win_pct": 9.6,
+      "avg_loss_pct": 3.97,
+      "exposure_pct": 50.05,
+      "notes": "base_trail=12% (assumption); CB=on; stops=66; cb_blocks=14",
+      "n_increases": 66,
+      "n_decreases": 1365,
+      "n_trail_stops": 66,
+      "n_cb_blocks": 14,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1497
+    },
+    {
+      "name": "grid QQQ dec=0.20% exp=30",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 449158.01,
+      "total_return_pct": 349.16,
+      "cagr_pct": 6.49,
+      "max_drawdown_pct": -19.28,
+      "sharpe": 0.64,
+      "calmar": 0.34,
+      "num_trades": 120,
+      "win_rate_pct": 55.0,
+      "avg_win_pct": 9.52,
+      "avg_loss_pct": 3.61,
+      "exposure_pct": 45.49,
+      "notes": "base_trail=12% (assumption); CB=on; stops=60; cb_blocks=11",
+      "n_increases": 60,
+      "n_decreases": 1271,
+      "n_trail_stops": 60,
+      "n_cb_blocks": 11,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1391
+    },
+    {
+      "name": "grid QQQ dec=0.25% exp=20",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 726092.46,
+      "total_return_pct": 626.09,
+      "cagr_pct": 8.65,
+      "max_drawdown_pct": -19.28,
+      "sharpe": 0.74,
+      "calmar": 0.45,
+      "num_trades": 144,
+      "win_rate_pct": 55.56,
+      "avg_win_pct": 10.07,
+      "avg_loss_pct": 4.05,
+      "exposure_pct": 56.43,
+      "notes": "base_trail=12% (assumption); CB=on; stops=72; cb_blocks=14",
+      "n_increases": 72,
+      "n_decreases": 1346,
+      "n_trail_stops": 72,
+      "n_cb_blocks": 14,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1490
+    },
+    {
+      "name": "grid QQQ dec=0.25% exp=25",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 537669.93,
+      "total_return_pct": 437.67,
+      "cagr_pct": 7.29,
+      "max_drawdown_pct": -24.6,
+      "sharpe": 0.66,
+      "calmar": 0.3,
+      "num_trades": 134,
+      "win_rate_pct": 56.72,
+      "avg_win_pct": 9.38,
+      "avg_loss_pct": 4.17,
+      "exposure_pct": 51.83,
+      "notes": "base_trail=12% (assumption); CB=on; stops=67; cb_blocks=15",
+      "n_increases": 67,
+      "n_decreases": 1293,
+      "n_trail_stops": 67,
+      "n_cb_blocks": 15,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1427
+    },
+    {
+      "name": "grid QQQ dec=0.25% exp=30",
+      "start": "2003-01-02",
+      "end": "2026-11-27",
+      "fee": 0.0014,
+      "equity_final": 508986.63,
+      "total_return_pct": 408.99,
+      "cagr_pct": 7.05,
+      "max_drawdown_pct": -20.17,
+      "sharpe": 0.67,
+      "calmar": 0.35,
+      "num_trades": 122,
+      "win_rate_pct": 55.74,
+      "avg_win_pct": 9.68,
+      "avg_loss_pct": 3.59,
+      "exposure_pct": 48.29,
+      "notes": "base_trail=12% (assumption); CB=on; stops=61; cb_blocks=12",
+      "n_increases": 61,
+      "n_decreases": 1265,
+      "n_trail_stops": 61,
+      "n_cb_blocks": 12,
+      "num_parameters": 4,
+      "base_trailing_stop_pct": 12.0,
+      "policy_actions": 1387
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "component-position-sizer",
+    "name": "Position sizer (fixed-fractional / ATR / Kelly)",
+    "skill": "position-sizer",
+    "paths": [
+      "skills/position-sizer/SKILL.md",
+      "skills/position-sizer/references/sizing_methodologies.md",
+      "skills/position-sizer/scripts/position_sizer.py"
+    ],
+    "kind": "component",
+    "rules_summary": "Three sizing methods for long stock trades: Fixed Fractional (default 1% of equity at risk), ATR-based stop at ATR x multiplier (default 2.0x), and Kelly (practice: half-Kelly). Shares = account_risk_dollars / (entry - stop). Optional caps: max position % and max sector %. Strictest constraint wins; whole shares floor by default.",
+    "money_management_rules": "Default 1% risk per trade; never exceed 2% without exceptional reason (skills/position-sizer/SKILL.md Key Principles). Portfolio heat: total open risk should not exceed 6-8% of account equity. Optional --max-position-pct and --max-sector-pct. Half-Kelly in practice.",
+    "stop_loss_rules": "Requires a stop below entry (Mode A) or derives stop = entry - ATR x multiplier, rounded to cents (Mode B). Does not invent a stop methodology of its own beyond ATR distance.",
+    "holding_horizon": "horizon-agnostic (sizes any setup that has entry/stop)",
+    "rules_explicit_enough": true,
+    "data_needs": "none (prices/ATR supplied by caller); free / no API key",
+    "backtestable_on_free_data": "n/a — combine with an entry skill",
+    "caveats": "Not a standalone strategy. Combine with entry/exit rules.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "works for either if an entry and stop are defined",
+    "shortlist_rank": null
+  },
+  {
+    "id": "component-drawdown-circuit-breaker",
+    "name": "Account drawdown circuit breaker",
+    "skill": "drawdown-circuit-breaker",
+    "paths": [
+      "skills/drawdown-circuit-breaker/SKILL.md",
+      "skills/drawdown-circuit-breaker/references/circuit_breaker_framework.md"
+    ],
+    "kind": "component",
+    "rules_summary": "Account-level gate on new trade risk from trader-memory-core realized P&L. Defaults: HALTED if daily realized loss reaches 2.0% of account (until next ET weekday); COOLDOWN after two consecutive losing terminal theses (24 hours); HALTED if week-to-date loss reaches 5.0% (until next Monday ET); HALTED if month-to-date loss reaches 8.0% (until first day of next ET month). COOLDOWN and HALTED block new entries; they do not automatically force exits.",
+    "money_management_rules": "max_daily_loss_pct 2.0, weekly_drawdown_pct 5.0, monthly_drawdown_pct 8.0, losing_streak_n 2, cooldown_hours 24 (skills/drawdown-circuit-breaker/references/circuit_breaker_framework.md Default Rules).",
+    "stop_loss_rules": "None at the position level; this is an account halt/cooldown gate.",
+    "holding_horizon": "horizon-agnostic overlay",
+    "rules_explicit_enough": true,
+    "data_needs": "local trader-memory-core thesis YAML; no market API",
+    "backtestable_on_free_data": "yes as a backtest overlay if a trade blotter exists",
+    "caveats": "Needs a realized-P&L ledger. EMPTY_STATE returns TRADING_ALLOWED.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "account-level, instrument-agnostic",
+    "shortlist_rank": null
+  },
+  {
+    "id": "component-exposure-coach",
+    "name": "Exposure coach (regime-to-ceiling map)",
+    "skill": "exposure-coach",
+    "paths": [
+      "skills/exposure-coach/SKILL.md",
+      "skills/exposure-coach/references/regime_exposure_map.md",
+      "skills/exposure-coach/references/exposure_framework.md"
+    ],
+    "kind": "component",
+    "rules_summary": "Maps a macro regime to a baseline equity-exposure ceiling and bias, then adjusts for breadth, top risk, and institutional flow. Baseline ceilings: Broadening 80-100%; Concentration 60-80%; Transitional 40-60%; Inflationary 50-70%; Contraction 10-30% with CASH_PRIORITY (skills/exposure-coach/references/regime_exposure_map.md). Within-regime adjustments include breadth divergence (-10% / +5%), low/elevated/critical top risk (+10% / -15% / force CASH_PRIORITY). Conflicting signals default to the more conservative posture. FTD quality has no ceiling adjustment of its own (5% weight in a composite only); ftd-detector market status is a later cap overlay, described as uncalibrated model choices.",
+    "money_management_rules": "Whole-portfolio net exposure ceiling and growth/value/defensive bias; NEW_ENTRY_ALLOWED vs REDUCE_ONLY vs CASH_PRIORITY. Not share-level sizing (hand off to position-sizer).",
+    "stop_loss_rules": "None specified in the regime map itself.",
+    "holding_horizon": "medium to long (regime overlays, not day trades)",
+    "rules_explicit_enough": "Ceilings and adjustments are numeric, but regime classification depends on several other skills (breadth, distribution days, credit spreads, RSP/SPY, top detector). Fully mechanical only if those inputs are frozen.",
+    "data_needs": "Skill inventory lists FMP. Inputs include RSP/SPY, uptrend participation, credit spreads, distribution days, institutional flow — mixed free (RSP/SPY, some breadth) and paid/other.",
+    "backtestable_on_free_data": "partial — only a reduced input set is free",
+    "caveats": "Framework/orchestrator more than a single standalone strategy. Documented caps are uncalibrated.",
+    "expected_trade_count": "exposure changes are infrequent (regime timescale); may be <30 round-trips",
+    "etf_vs_single_stock": "portfolio overlay (typically applied to equity ETFs or a stock book)",
+    "shortlist_rank": null
+  },
+  {
+    "id": "component-pre-trade-discipline-gate",
+    "name": "Pre-trade discipline gate",
+    "skill": "pre-trade-discipline-gate",
+    "paths": [
+      "skills/pre-trade-discipline-gate/SKILL.md",
+      "skills/pre-trade-discipline-gate/references/discipline_gate_framework.md"
+    ],
+    "kind": "component",
+    "rules_summary": "Checks whether a proposed trade follows the trader's approved rules before entry. Process control, not a market edge.",
+    "money_management_rules": "Enforces whatever approved rules the trader has registered.",
+    "stop_loss_rules": "None inherent.",
+    "holding_horizon": "n/a",
+    "rules_explicit_enough": "Depends on the registered rule set; the skill itself is a gate.",
+    "data_needs": "local approved-rules state; no market API",
+    "backtestable_on_free_data": "n/a",
+    "caveats": "Not a strategy.",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "n/a",
+    "shortlist_rank": null
+  },
+  {
+    "id": "component-futures-position-sizer",
+    "name": "Futures position sizer",
+    "skill": "futures-position-sizer",
+    "paths": [
+      "skills/futures-position-sizer/SKILL.md",
+      "skills/futures-position-sizer/references/sizing-methodology.md"
+    ],
+    "kind": "component",
+    "rules_summary": "Contract-aware risk sizing for futures (not the US stock/ETF book).",
+    "money_management_rules": "Risk-based contract count from stop distance and contract specs.",
+    "stop_loss_rules": "Requires a stop; does not define a market stop rule.",
+    "holding_horizon": "horizon-agnostic",
+    "rules_explicit_enough": true,
+    "data_needs": "free / no API key (specs + prices supplied)",
+    "backtestable_on_free_data": "n/a for the US stock/ETF mandate",
+    "caveats": "Out of primary scope (futures, not stocks/ETFs).",
+    "expected_trade_count": "n/a",
+    "etf_vs_single_stock": "futures",
+    "shortlist_rank": null
+  },
+  {
+    "id": "component-portfolio-manager",
+    "name": "Strategic asset allocation + rebalancing policy",
+    "skill": "portfolio-manager",
+    "paths": [
+      "skills/portfolio-manager/SKILL.md",
+      "skills/portfolio-manager/references/target-allocations.md",
+      "skills/portfolio-manager/references/rebalancing-strategies.md",
+      "skills/portfolio-manager/references/asset-allocation.md"
+    ],
+    "kind": "component",
+    "rules_summary": "Risk-profile target books (not a security-selection edge). Examples from skills/portfolio-manager/references/target-allocations.md: Conservative equities 30% / FI 55% / cash 10%; Moderate equities 60% (US 42 / intl developed 12 / EM 6), FI 32%, cash 5%, optional alts 3%; Growth equities 80% / FI 15%; Aggressive equities 95%. Rebalancing (skills/portfolio-manager/references/rebalancing-strategies.md): calendar (quarterly), threshold (absolute 5 percentage points, e.g. 60% stocks rebalance if <55% or >65%), hybrid (check on schedule, trade only if drift > 5%), cash-flow, or gradual. Immediate rebalance if any position >15% or any sector >35%.",
+    "money_management_rules": "Whole-portfolio target weights, 5pp drift bands, 15% single-name and 35% sector hard caps.",
+    "stop_loss_rules": "None (strategic allocation, not trade stops).",
+    "holding_horizon": "long-term accumulation / strategic asset allocation (years)",
+    "rules_explicit_enough": true,
+    "data_needs": "prices of the chosen ETFs only (yfinance sufficient); skill itself is offline/local holdings",
+    "backtestable_on_free_data": "yes as a policy benchmark (e.g. moderate 60/32/5 book of US/intl/EM/bond/cash ETFs), but it is an allocation policy, not a pack alpha strategy",
+    "caveats": "Useful as a buy-and-hold/rebalance baseline, not as a skill-defined trading edge.",
+    "expected_trade_count": "quarterly/threshold rebalances over 15-20 years should exceed 30 events",
+    "etf_vs_single_stock": "ETF (intended)",
+    "shortlist_rank": null
+  }
+]
